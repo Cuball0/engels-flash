@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engels flashcards – Unit 1</title>
+<title>Flashcards – Engels &amp; Nederlands</title>
 <style>
   :root { --bg:#f4f1ec; --panel:#fffdf9; --ink:#1f2430; --muted:#7a7f8a; --accent:#2f6f6d; --accent2:#e0623f; --line:#e6e0d6; --card:#ffffff; --hard:#f6c445; --shadow:0 10px 30px rgba(30,36,48,.10); }
   @media (prefers-color-scheme: dark) {
@@ -40,6 +40,8 @@
 
   /* hoofdgedeelte */
   main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; padding:20px 18px 40px; }
+  .tabs { width:100%; max-width:680px; margin-bottom:12px; }
+  .tabs button { font-size:1rem; padding:10px 6px; }
   .top { width:100%; max-width:680px; display:flex; align-items:center; gap:12px; margin-bottom:14px; }
   .menubtn { display:none; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 13px; cursor:pointer; font-weight:600; }
   .progress { flex:1; }
@@ -101,7 +103,7 @@
 <div class="done"><button id="done">Klaar, toon kaarten</button></div>
 <div class="app">
 <aside id="side">
-  <div class="brand"><span>EN</span> Flashcards</div>
+  <div class="brand"><span>FC</span> Flashcards</div>
 
   <h2>Richting</h2>
   <div class="seg" id="dir">
@@ -146,6 +148,7 @@
 </aside>
 
 <main>
+  <div class="seg tabs" id="tabs"><button data-v="en" class="on">Engels</button><button data-v="nl">Nederlands</button></div>
   <div class="top">
     <button class="menubtn" id="menubtn">☰ Kiezen</button>
     <div class="progress">
@@ -244,17 +247,104 @@ authorities | autoriteiten, overheidsinstanties |  | N
 to commemorate | herdenken |  | V`
 };
 
-const CODES = { N:"Nouns", V:"Verbs", A:"Adjectives", E:"Expressions", O:"Other" };
+const RAW_NL = {
+"Woorden 1–20": `sociolinguïst | Onderzoeker die bestudeert hoe taal en samenleving elkaar beïnvloeden. |  | W
+inclusie | Iedereen hoort erbij en mag meedoen. |  | W
+exclusie | Uitsluiting: iemand hoort er niet bij. |  | W
+vicieuze cirkel | Een probleem dat zichzelf blijft versterken, zonder uitweg. |  | W
+peerreviewed | Door andere vakexperts gecontroleerd vóór publicatie. |  | W
+gerenommeerd | Bekend en zeer gerespecteerd. |  | W
+baat hebben bij | Voordeel hebben van iets. |  | W
+zonder weerga | Uniek; niets of niemand haalt het niveau. |  | W
+integraal | Volledig, in zijn geheel. |  | W
+funderend | Vormt de basis (het fundament) van iets. |  | W
+condition humaine | De menselijke conditie: het mens-zijn met zijn twijfels, lijden en sterfelijkheid. |  | W
+disproportioneel | Onevenredig; buiten verhouding. |  | W
+schone letteren | Literatuur als kunst (verhalen, gedichten, toneel). |  | W
+artificiële intelligentie | Computers die dingen doen waar normaal menselijk denken voor nodig is (AI). |  | W
+genereren | Voortbrengen, creëren. |  | W
+erfgoed | Wat we uit het verleden hebben overgehouden (gebouwen, tradities, verhalen). |  | W
+improviseren | Ter plekke iets bedenken, zonder voorbereiding. |  | W
+mnemotechnisch middel | Geheugensteun: een trucje om iets te onthouden. |  | W
+minstreel | Middeleeuwse rondtrekkende zanger/verteller. |  | W
+patrimonium | Erfelijk bezit; erfgoed. |  | W`,
+"Woorden 21–40": `selecteren | Uitkiezen. |  | W
+de lofzang aanheffen | Iemand of iets uitbundig prijzen. |  | W
+epische concentratie | Het verhaal draait om één hoofdgebeurtenis of hoofdfiguur, zonder uitweidingen. |  | W
+omgangsvormen | Manieren: hoe je je beleefd gedraagt tegenover anderen. |  | W
+queeste | Zoektocht, vaak van een ridder naar iets belangrijks. |  | W
+loyaliteit | Trouw aan iemand of iets. |  | W
+clerus | Geestelijkheid: de priesters en kerkelijke leiders. |  | W
+iets aan de kaak stellen | Een misstand openlijk bekritiseren. |  | W
+iemand in zijn hemd zetten | Iemand publiekelijk belachelijk maken of te schande zetten. |  | W
+didactisch | Leerzaam; bedoeld om iets bij te brengen. |  | W
+analfabeet | Iemand die niet kan lezen of schrijven. |  | W
+triviale literatuur | Lichte, populaire lectuur zonder grote literaire waarde. |  | W
+klucht | Grappig toneelstuk met overdreven, platte humor. |  | W
+argeloos | Zonder kwade bedoelingen; niet achterdochtig. |  | W
+souplesse | Soepelheid; gemak waarmee iets gaat. |  | W
+grut | Kleine kinderen (Vlaams). |  | W
+idioom | Vaste uitdrukking of de eigen taal van een groep. |  | W
+cohort | Groep mensen met iets gemeenschappelijks (bv. zelfde leeftijd of jaar). |  | W
+stuurs | Nors en onvriendelijk. |  | W
+sujet | Persoon, meestal minachtend bedoeld (bv. 'een raar sujet'). |  | W`,
+"Woorden 41–60": `balkanoïde | Lijkt op iemand van de Balkan (ruw, donker type). (?) Niet in woordenboeken gevonden: check je tekst. |  | W
+schermutseling | Kort en klein gevecht. |  | W
+speakeasy | Geheime, illegale bar tijdens de drooglegging in de VS (jaren 1920). |  | W
+bilateraal | Tussen twee partijen. |  | W
+haveloos | In versleten, armoedige kleren. |  | W
+ruifel | Schop met lange steel (ook: rek waar vee hooi uit eet). |  | W
+snijpeerd | Onbekend woord; waarschijnlijk een mager, afgeleefd paard. (?) Check je tekst. |  | W
+ledig | Leeg, of zonder bezigheid. |  | W
+baldadig | Wild, ruw en ondeugend. |  | W
+bohemien | Kunstzinnig iemand met een vrije, onconventionele levensstijl. |  | W
+belhamel | Brutale kwajongen die anderen meesleept (leider van de bende). |  | W
+cynisch | Spottend en ongelovig over goede bedoelingen. |  | W
+gehaaid | Slim, slinks en ervaren; laat zich niet beetnemen. |  | W
+scrupules | Gewetensbezwaren; twijfel of iets wel moreel kan. |  | W
+suggestief | Iets laten raden of aanvoelen, zonder het rechtuit te zeggen. |  | W
+novelle | Middellang verhaal dat draait om één opvallende gebeurtenis. |  | W
+alter ego | Je 'tweede ik': een andere kant van jezelf of iemand die jou vertegenwoordigt. |  | W
+rectificeren | Rechtzetten; een fout verbeteren. |  | W
+axioma | Grondstelling die als waar wordt aangenomen, zonder bewijs. |  | W
+kruiperig | Overdreven onderdanig en slijmerig. |  | W`,
+"Woorden 61–80": `schenkbank | Toonbank waar drank wordt geschonken. |  | W
+gedomicilieerd | Officieel gevestigd of ingeschreven op een adres. |  | W
+dorst lessen | Iets drinken tegen je dorst. |  | W
+samenvatting | Korte weergave van de hoofdzaken. |  | W
+synthese | Samenvoeging van losse delen tot één geheel. |  | W
+grandeur | Praal en grootsheid; statige uitstraling. |  | W
+realistisch | Zoals het echt is; werkelijkheidsgetrouw. |  | W
+tableau | Beeld of tafereel (schilderij of 'stilstaande scène'). |  | W
+benjamin | Jongste van een groep of gezin. |  | W
+nieuwe garde | Nieuwe generatie of groep die het overneemt. |  | W
+Angelsaksisch | Van de Engelstalige wereld (Engeland, VS, ...). |  | W
+shortlist | Korte lijst met de beste kandidaten die overblijven. |  | W
+visioen | Droombeeld of verschijning; voorstelling van de toekomst. |  | W
+manipulatie | Iemand sturen of beïnvloeden zonder dat hij het doorheeft. |  | W
+dandy | Overdreven verzorgde, elegante man die opvalt door zijn stijl. |  | W
+MDMA | Drug, ook xtc of ecstasy genoemd. |  | W
+Messias | Verlosser, redder (in de Bijbel de beloofde redder). |  | W
+psychose | Ernstige geestesstoornis waarbij je de werkelijkheid niet meer goed ziet (wanen, hallucinaties). |  | W
+manie | Overdreven opgewonden, hyperactieve toestand; of dwangmatige obsessie. |  | W
+repatriëren | Terugsturen of terugbrengen naar het thuisland. |  | W`
+};
+
+const CODES = { N:"Nouns", V:"Verbs", A:"Adjectives", E:"Expressions", O:"Other", W:"Woord" };
 const CARDS = [];
-for (const [sec, text] of Object.entries(RAW)) {
-  text.split("\n").forEach(l => {
-    const p = l.split(" | ");
-    CARDS.push({ fr:p[0].trim(), nl:(p[1]||"").trim(), ex:"", sec, cat: CODES[(p[3]||"").trim()] || "Other" });
-  });
+function addCards(R, subj) {
+  for (const [sec, text] of Object.entries(R)) {
+    text.split("\n").forEach(l => {
+      const p = l.split(" | ");
+      CARDS.push({ fr:p[0].trim(), nl:(p[1]||"").trim(), ex:"", sec, subj, cat: CODES[(p[3]||"").trim()] || "Other" });
+    });
+  }
 }
-const SECS = Object.keys(RAW);
-const CATLIST = ["Nouns","Verbs","Adjectives","Expressions","Other"].filter(c => CARDS.some(x => x.cat === c));
-const CATNAME = { Nouns:"Zelfstandige naamwoorden", Verbs:"Werkwoorden", Adjectives:"Bijvoeglijke naamwoorden", Expressions:"Uitdrukkingen", Other:"Andere" };
+addCards(RAW, "en"); addCards(RAW_NL, "nl");
+const SUBJ = { en:{ secs:Object.keys(RAW), a:"Engels → NL", b:"NL → Engels" }, nl:{ secs:Object.keys(RAW_NL), a:"Woord → betekenis", b:"Betekenis → woord" } };
+const SECS = [...SUBJ.en.secs, ...SUBJ.nl.secs];
+const CATLIST = ["Nouns","Verbs","Adjectives","Expressions","Other","Woord"].filter(c => CARDS.some(x => x.cat === c));
+const CATNAME = { Nouns:"Zelfstandige naamwoorden", Verbs:"Werkwoorden", Adjectives:"Bijvoeglijke naamwoorden", Expressions:"Uitdrukkingen", Other:"Andere", Woord:"Woorden" };
 
 const $ = id => document.getElementById(id);
 const key = c => c.sec + "|" + c.fr + "|" + c.nl + "|" + c.ex.slice(0, 30);
@@ -264,16 +354,16 @@ let hard = new Set();
 try { hard = new Set(JSON.parse(localStorage.getItem("hardCardsEN") || "[]")); } catch (e) {}
 function saveHard() { try { localStorage.setItem("hardCardsEN", JSON.stringify([...hard])); } catch (e) {} }
 
-const DEF = () => ({ secs:[...SECS], cats:[...CATLIST], show:"all", order:"fixed", dir:"fr", q:"" });
+const DEF = () => ({ subj:"en", secs:[...SECS], cats:[...CATLIST], show:"all", order:"fixed", dir:"fr", q:"" });
 let st = DEF();
-try { const s = JSON.parse(localStorage.getItem("fcSettingsEN") || "null"); if (s) st = Object.assign(DEF(), s); } catch (e) {}
-function saveSt() { try { localStorage.setItem("fcSettingsEN", JSON.stringify(st)); } catch (e) {} }
+try { const s = JSON.parse(localStorage.getItem("fcSettings2") || "null"); if (s) st = Object.assign(DEF(), s); } catch (e) {}
+function saveSt() { try { localStorage.setItem("fcSettings2", JSON.stringify(st)); } catch (e) {} }
 
 let deck = [], i = 0;
 const card = $("card");
 
 function matches(c) {
-  if (!st.secs.includes(c.sec) || !st.cats.includes(c.cat)) return false;
+  if (c.subj !== st.subj || !st.secs.includes(c.sec) || !st.cats.includes(c.cat)) return false;
   const h = hard.has(key(c));
   if (st.show === "hard" && !h) return false;
   if (st.show === "easy" && h) return false;
@@ -281,6 +371,7 @@ function matches(c) {
   if (q && !(c.fr + " " + c.nl).toLowerCase().includes(q)) return false;
   return true;
 }
+function hardCount() { return CARDS.filter(c => c.subj === st.subj && hard.has(key(c))).length; }
 function shuffleArr(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 
 function rebuild(keepCard) {
@@ -296,18 +387,25 @@ function rebuild(keepCard) {
 
 function renderSide() {
   $("secs").innerHTML = "";
-  SECS.forEach(s => {
+  SUBJ[st.subj].secs.forEach(s => {
     const total = CARDS.filter(c => c.sec === s).length;
     $("secs").appendChild(opt(s, total, st.secs.includes(s), on => { toggle(st.secs, s, on); rebuild(); }));
   });
   $("cats").innerHTML = "";
-  CATLIST.forEach(k => {
-    const total = CARDS.filter(c => c.cat === k && st.secs.includes(c.sec)).length;
+  const subjCats = CATLIST.filter(k => CARDS.some(c => c.subj === st.subj && c.cat === k));
+  const showCats = subjCats.length > 1;
+  $("cats").style.display = showCats ? "" : "none";
+  $("catAll").parentElement.style.display = showCats ? "" : "none";
+  $("catAll").parentElement.previousElementSibling.style.display = showCats ? "" : "none";
+  subjCats.forEach(k => {
+    if (!showCats) return;
+    const total = CARDS.filter(c => c.subj === st.subj && c.cat === k && st.secs.includes(c.sec)).length;
     $("cats").appendChild(opt(CATNAME[k], total, st.cats.includes(k), on => { toggle(st.cats, k, on); rebuild(); }));
   });
-  setSeg("dir", st.dir); setSeg("show", st.show); setSeg("order", st.order);
+  setSeg("tabs", st.subj); setSeg("dir", st.dir); setSeg("show", st.show); setSeg("order", st.order);
+  $("dir").children[0].textContent = SUBJ[st.subj].a; $("dir").children[1].textContent = SUBJ[st.subj].b;
   $("q").value = st.q;
-  const hc = $("show").children[1]; hc.textContent = "★ Moeilijk (" + hard.size + ")";
+  const hc = $("show").children[1]; hc.textContent = "★ Moeilijk (" + hardCount() + ")";
 }
 function opt(label, n, checked, cb) {
   const l = document.createElement("label"); l.className = "opt";
@@ -346,7 +444,7 @@ function show() {
   $("back").className = "trans" + (back.length > 80 ? " xs" : "");
   $("back").textContent = back;
   $("ex").textContent = c.ex;
-  const tag = c.sec + " · " + (CATNAME[c.cat] || c.cat);
+  const tag = c.cat === "Woord" ? c.sec : c.sec + " · " + (CATNAME[c.cat] || c.cat);
   $("tagF").textContent = tag; $("tagB").textContent = tag;
   $("count").textContent = (i + 1) + " / " + deck.length;
   $("barfill").style.width = ((i + 1) / deck.length * 100) + "%";
@@ -365,7 +463,7 @@ function toggleHard() {
   const k = key(deck[i]);
   if (hard.has(k)) hard.delete(k); else hard.add(k);
   saveHard(); paintHard();
-  $("show").children[1].textContent = "★ Moeilijk (" + hard.size + ")";
+  $("show").children[1].textContent = "★ Moeilijk (" + hardCount() + ")";
 }
 function flip() { if (deck.length) card.classList.toggle("flip"); }
 function go(d) { if (!deck.length) return; i = (i + d + deck.length) % deck.length; show(); }
@@ -378,13 +476,14 @@ $("hard").onclick = toggleHard;
 $("star1").onclick = e => { e.stopPropagation(); toggleHard(); };
 seg("dir", "dir", () => { setSeg("dir", st.dir); saveSt(); show(); });
 seg("show", "show"); seg("order", "order");
+seg("tabs", "subj", () => { st.dir = "fr"; document.body.classList.remove("open"); rebuild(); });
 $("reshuffle").onclick = () => { st.order = "shuffle"; rebuild(); };
-$("secAll").onclick = () => { st.secs = [...SECS]; rebuild(); };
-$("secNone").onclick = () => { st.secs = []; rebuild(); };
+$("secAll").onclick = () => { SUBJ[st.subj].secs.forEach(s => { if (!st.secs.includes(s)) st.secs.push(s); }); rebuild(); };
+$("secNone").onclick = () => { st.secs = st.secs.filter(s => !SUBJ[st.subj].secs.includes(s)); rebuild(); };
 $("catAll").onclick = () => { st.cats = [...CATLIST]; rebuild(); };
 $("catNone").onclick = () => { st.cats = []; rebuild(); };
 $("q").oninput = e => { st.q = e.target.value; rebuild(); };
-$("reset").onclick = () => { st = DEF(); rebuild(); };
+$("reset").onclick = () => { st = Object.assign(DEF(), { subj: st.subj }); rebuild(); };
 $("menubtn").onclick = () => document.body.classList.add("open");
 $("overlay").onclick = () => document.body.classList.remove("open");
 $("done").onclick = () => document.body.classList.remove("open");
