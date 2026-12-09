@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engels flashcards – Unit 1</title>
+<style>
+  :root { --bg:#f4f1ec; --panel:#fffdf9; --ink:#1f2430; --muted:#7a7f8a; --accent:#2f6f6d; --accent2:#e0623f; --line:#e6e0d6; --card:#ffffff; --hard:#f6c445; --shadow:0 10px 30px rgba(30,36,48,.10); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171d; --panel:#1b1f27; --ink:#eceef2; --muted:#98a0ae; --accent:#5fb3ae; --accent2:#ff8a65; --line:#2b313c; --card:#1f242d; --shadow:0 10px 30px rgba(0,0,0,.4); }
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  button { font:inherit; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  input, textarea { font-size:16px; }
+  .app { display:flex; min-height:100%; }
+
+  /* zijbalk */
+  aside { width:300px; flex:0 0 300px; background:var(--panel); border-right:1px solid var(--line); padding:20px 18px 28px; overflow-y:auto; height:100vh; height:100dvh; position:sticky; top:0; }
+  aside h2 { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:22px 0 8px; font-weight:700; }
+  .brand { font-size:1.15rem; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .brand span { background:var(--accent); color:#fff; border-radius:8px; padding:2px 8px; font-size:.8rem; }
+  .seg { display:flex; background:var(--bg); border-radius:10px; padding:3px; gap:3px; }
+  .seg button { flex:1; border:none; background:none; padding:8px 6px; border-radius:8px; cursor:pointer; font-size:.85rem; color:var(--muted); }
+  .seg button.on { background:var(--card); color:var(--ink); font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .opt { display:flex; align-items:center; gap:10px; padding:7px 4px; cursor:pointer; font-size:.92rem; border-radius:8px; }
+  .opt:hover { background:var(--bg); }
+  .opt input { accent-color:var(--accent); width:17px; height:17px; flex:none; }
+  .opt .n { margin-left:auto; color:var(--muted); font-size:.8rem; }
+  .links { display:flex; gap:12px; margin-bottom:4px; }
+  .links button { background:none; border:none; color:var(--accent); cursor:pointer; font-size:.8rem; padding:0; }
+  .search { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:.9rem; }
+  .side-btn { width:100%; padding:10px; margin-top:8px; border:1px solid var(--line); background:var(--bg); border-radius:10px; cursor:pointer; font-size:.9rem; }
+  details.sync { margin-top:22px; font-size:.85rem; color:var(--muted); }
+  details.sync summary { cursor:pointer; color:var(--accent); }
+  details.sync textarea { width:100%; margin:8px 0; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--bg); color:var(--ink); font-size:.75rem; }
+  details.sync .row { display:flex; gap:8px; }
+  details.sync .row button { flex:1; padding:8px; border:1px solid var(--line); background:var(--bg); border-radius:8px; cursor:pointer; }
+
+  /* hoofdgedeelte */
+  main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; padding:20px 18px 40px; }
+  .top { width:100%; max-width:680px; display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .menubtn { display:none; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 13px; cursor:pointer; font-weight:600; }
+  .progress { flex:1; }
+  .progress .txt { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); margin-bottom:5px; }
+  .progress .bar { height:6px; background:var(--line); border-radius:6px; overflow:hidden; }
+  .progress .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+  .scene { width:100%; max-width:680px; perspective:1400px; }
+  .card { position:relative; width:100%; height:min(420px, 58vh); min-height:300px; cursor:pointer; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.3,.7,.2,1); }
+  .card.flip { transform:rotateY(180deg); }
+  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card); border-radius:22px; box-shadow:var(--shadow); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:44px 28px 36px; overflow:auto; }
+  .back { transform:rotateY(180deg); border-top:5px solid var(--accent2); }
+  .front { border-top:5px solid var(--accent); }
+  .tag { position:absolute; top:14px; left:0; right:0; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .big { font-size:clamp(1.6rem, 5vw, 2.3rem); font-weight:700; line-height:1.2; }
+  .big.sm { font-size:clamp(1.25rem, 4vw, 1.7rem); }
+  .big.xs { font-size:clamp(1.05rem, 3.4vw, 1.35rem); }
+  .trans.xs { font-size:clamp(1.05rem, 3.4vw, 1.35rem); }
+  .trans { font-size:clamp(1.3rem, 4vw, 1.8rem); font-weight:700; color:var(--accent2); margin-bottom:18px; }
+  .ex { font-size:1.05rem; line-height:1.5; color:var(--muted); font-style:italic; }
+  .hint { position:absolute; bottom:12px; left:0; right:0; font-size:.75rem; color:var(--muted); }
+  .star { position:absolute; top:10px; right:14px; font-size:1.5rem; color:var(--hard); background:none; border:none; cursor:pointer; line-height:1; }
+  .star.off { color:var(--line); }
+  .controls { width:100%; max-width:680px; display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:10px; margin-top:18px; }
+  .controls button { padding:15px 8px; font-size:1rem; border-radius:14px; border:1px solid var(--line); background:var(--panel); cursor:pointer; }
+  .controls button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .hardbtn { width:100%; max-width:680px; margin-top:10px; padding:13px; border-radius:14px; border:1px solid var(--line); background:var(--panel); cursor:pointer; font-size:.95rem; }
+  .hardbtn.on { background:rgba(246,196,69,.2); border-color:var(--hard); }
+  .hardbtn:disabled { opacity:.45; cursor:default; }
+  .note { width:100%; max-width:680px; font-size:.8rem; color:var(--muted); margin-top:12px; min-height:1em; }
+  .overlay { display:none; }
+  .done { display:none; }
+  .scene { touch-action:pan-y; }
+
+  @media (max-width: 880px) {
+    aside { position:fixed; left:0; top:0; z-index:20; transform:translateX(-102%); transition:transform .25s; box-shadow:var(--shadow); width:min(330px, 90vw); padding-bottom:90px; overscroll-behavior:contain; }
+    body.open aside { transform:none; }
+    body.open { overflow:hidden; }
+    body.open .overlay { display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:10; }
+    .menubtn { display:block; white-space:nowrap; }
+    .opt { padding:11px 6px; font-size:1rem; }
+    .seg button { padding:11px 6px; font-size:.9rem; }
+    .side-btn { padding:13px; }
+    .done { display:block; position:fixed; left:0; bottom:0; width:min(330px, 90vw); padding:12px 18px calc(12px + env(safe-area-inset-bottom)); background:var(--panel); border-top:1px solid var(--line); z-index:21; transform:translateX(-102%); transition:transform .25s; }
+    body.open .done { transform:none; }
+    .done button { width:100%; padding:14px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:1rem; cursor:pointer; }
+    main { padding:12px 12px calc(16px + env(safe-area-inset-bottom)); }
+    .top { margin-bottom:10px; }
+    .card { height:clamp(260px, 50vh, 460px); height:clamp(260px, 50dvh, 460px); min-height:0; }
+    .face { padding:40px 18px 34px; border-radius:18px; }
+    .tag { font-size:.66rem; padding:0 40px; }
+    .controls { margin-top:14px; gap:8px; }
+    .controls button { padding:18px 6px; font-size:1.1rem; }
+    .hardbtn { padding:15px; }
+  }
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="done"><button id="done">Klaar, toon kaarten</button></div>
+<div class="app">
+<aside id="side">
+  <div class="brand"><span>EN</span> Flashcards</div>
+
+  <h2>Richting</h2>
+  <div class="seg" id="dir">
+    <button data-v="fr" class="on">Engels → NL</button>
+    <button data-v="nl">NL → Engels</button>
+  </div>
+
+  <h2>Hoofdstukken</h2>
+  <div class="links"><button id="secAll">alles</button><button id="secNone">niets</button></div>
+  <div id="secs"></div>
+
+  <h2>Soort woorden</h2>
+  <div class="links"><button id="catAll">alles</button><button id="catNone">niets</button></div>
+  <div id="cats"></div>
+
+  <h2>Welke kaarten</h2>
+  <div class="seg" id="show">
+    <button data-v="all" class="on">Alle</button>
+    <button data-v="hard">★ Moeilijk</button>
+    <button data-v="easy">Rest</button>
+  </div>
+
+  <h2>Volgorde</h2>
+  <div class="seg" id="order">
+    <button data-v="fixed" class="on">Vast</button>
+    <button data-v="shuffle">Door elkaar</button>
+  </div>
+  <button class="side-btn" id="reshuffle">Opnieuw husselen</button>
+
+  <h2>Zoeken</h2>
+  <input class="search" id="q" type="search" placeholder="Zoek een woord…">
+
+  <button class="side-btn" id="reset">Alle filters wissen</button>
+
+  <details class="sync">
+    <summary>Moeilijke lijst overzetten naar een ander toestel</summary>
+    <p>1) Tik op <b>Code maken</b> en kopieer de code (bv. naar jezelf via WhatsApp).<br>2) Plak de code op het andere toestel en tik op <b>Importeren</b>. De kaarten worden toegevoegd aan de lijst die daar al staat.</p>
+    <textarea id="code" rows="4" placeholder="Code komt hier of plak hier een code"></textarea>
+    <div class="row"><button id="mk">Code maken</button><button id="imp">Importeren</button></div>
+    <div id="syncmsg"></div>
+  </details>
+</aside>
+
+<main>
+  <div class="top">
+    <button class="menubtn" id="menubtn">☰ Kiezen</button>
+    <div class="progress">
+      <div class="txt"><span id="count"></span><span id="sel"></span></div>
+      <div class="bar"><i id="barfill"></i></div>
+    </div>
+  </div>
+
+  <div class="scene"><div class="card" id="card">
+    <div class="face front">
+      <div class="tag" id="tagF"></div>
+      <button class="star off" id="star1" title="Moeilijk">★</button>
+      <div class="big" id="front"></div>
+      <div class="hint" id="hint">tik om te draaien · veeg voor de volgende</div>
+    </div>
+    <div class="face back">
+      <div class="tag" id="tagB"></div>
+      <div class="trans" id="back"></div>
+      <div class="ex" id="ex"></div>
+    </div>
+  </div></div>
+
+  <div class="controls">
+    <button id="prev">←</button>
+    <button id="flip" class="primary">Draai om</button>
+    <button id="next">→</button>
+  </div>
+  <button class="hardbtn" id="hard">☆ Markeer als moeilijk</button>
+  <div class="note" id="note"></div>
+</main>
+</div>
+
+<script>
+const RAW = {
+"File 1 · My way of life": `a tenant | een huurder |  | N
+outrageous | schandalig |  | A
+to subdivide | onderverdelen |  | V
+a cubicle | een hokje |  | N
+cramped | krap, benauwd |  | A
+narrow | smal |  | A
+communal | gemeenschappelijk |  | A
+unusable | onbruikbaar |  | A
+odour | stank |  | N
+sole | enige, enkele |  | A
+to air out | verluchten |  | V
+despite | ondanks |  | O
+a utility | een nutsvoorziening |  | N
+a semblance | een schijn |  | N
+to extend | (uit)strekken |  | V
+to store | stockeren, opslaan |  | V
+underneath | onder |  | O`,
+"File 2 · Roam sweet roam": `genuinely | oprecht |  | O
+to recommend | aanraden |  | V
+an itinerary | een route |  | N
+a venue | een plek |  | N
+quirky | eigenzinnig |  | A
+contemporary | hedendaags |  | A
+a queue | een wachtrij |  | N
+a fee | een vergoeding |  | N
+an exhibition | een tentoonstelling |  | N
+considerate | attent |  | A
+a refund | een terugbetaling |  | N
+picturesque | pittoresk |  | A
+admission | toegang |  | N
+complimentary | kosteloos |  | A
+extensive | uitgebreid |  | A`,
+"File 3 · Push it to the limit": `exhausting | uitputtend |  | A
+undisputed | onbetwist |  | A
+to exhibit | tentoonstellen |  | V
+to raise the bar | de lat hoger leggen |  | E
+a daredevil | een waaghals |  | N
+to thrive on | gedijen op |  | V
+to exceed | overstijgen |  | V
+unmatched | ongeëvenaard |  | A
+to learn the ropes | de kneepjes van het vak leren |  | E
+perseverance | doorzettingsvermogen |  | N
+an accomplishment | een prestatie |  | N
+without breaking a sweat | zonder een druppel zweet |  | E
+to defy | trotseren |  | V
+astonishing | verbazingwekkend |  | A
+uncanny | buitengewoon |  | A
+to excel | uitblinken |  | V
+to enhance | verbeteren |  | V
+to meet one's match | zijn gelijke vinden |  | E`,
+"File 4 · Troubled times": `terrorism | terrorisme |  | N
+to assassinate | vermoorden |  | V
+a motivation | een motief, een reden |  | N
+due to | vanwege |  | O
+to persecute | vervolgen |  | V
+a conspirator | een samenzweerder |  | N
+to recruit | ronselen, aanwerven |  | V
+an explosive | springstof, een explosief |  | N
+like-minded | gelijkgezind |  | A
+anonymous | anoniem |  | A
+authorities | autoriteiten, overheidsinstanties |  | N
+to commemorate | herdenken |  | V`
+};
+
+const CODES = { N:"Nouns", V:"Verbs", A:"Adjectives", E:"Expressions", O:"Other" };
+const CARDS = [];
+for (const [sec, text] of Object.entries(RAW)) {
+  text.split("\n").forEach(l => {
+    const p = l.split(" | ");
+    CARDS.push({ fr:p[0].trim(), nl:(p[1]||"").trim(), ex:"", sec, cat: CODES[(p[3]||"").trim()] || "Other" });
+  });
+}
+const SECS = Object.keys(RAW);
+const CATLIST = ["Nouns","Verbs","Adjectives","Expressions","Other"].filter(c => CARDS.some(x => x.cat === c));
+const CATNAME = { Nouns:"Zelfstandige naamwoorden", Verbs:"Werkwoorden", Adjectives:"Bijvoeglijke naamwoorden", Expressions:"Uitdrukkingen", Other:"Andere" };
+
+const $ = id => document.getElementById(id);
+const key = c => c.sec + "|" + c.fr + "|" + c.nl + "|" + c.ex.slice(0, 30);
+
+/* moeilijke kaarten + instellingen (alleen in deze browser) */
+let hard = new Set();
+try { hard = new Set(JSON.parse(localStorage.getItem("hardCardsEN") || "[]")); } catch (e) {}
+function saveHard() { try { localStorage.setItem("hardCardsEN", JSON.stringify([...hard])); } catch (e) {} }
+
+const DEF = () => ({ secs:[...SECS], cats:[...CATLIST], show:"all", order:"fixed", dir:"fr", q:"" });
+let st = DEF();
+try { const s = JSON.parse(localStorage.getItem("fcSettingsEN") || "null"); if (s) st = Object.assign(DEF(), s); } catch (e) {}
+function saveSt() { try { localStorage.setItem("fcSettingsEN", JSON.stringify(st)); } catch (e) {} }
+
+let deck = [], i = 0;
+const card = $("card");
+
+function matches(c) {
+  if (!st.secs.includes(c.sec) || !st.cats.includes(c.cat)) return false;
+  const h = hard.has(key(c));
+  if (st.show === "hard" && !h) return false;
+  if (st.show === "easy" && h) return false;
+  const q = st.q.trim().toLowerCase();
+  if (q && !(c.fr + " " + c.nl).toLowerCase().includes(q)) return false;
+  return true;
+}
+function shuffleArr(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function rebuild(keepCard) {
+  const cur = keepCard && deck[i];
+  deck = CARDS.filter(matches);
+  if (st.order === "shuffle") shuffleArr(deck);
+  i = 0;
+  if (cur) { const f = deck.indexOf(cur); if (f >= 0) i = f; }
+  saveSt();
+  renderSide();
+  show();
+}
+
+function renderSide() {
+  $("secs").innerHTML = "";
+  SECS.forEach(s => {
+    const total = CARDS.filter(c => c.sec === s).length;
+    $("secs").appendChild(opt(s, total, st.secs.includes(s), on => { toggle(st.secs, s, on); rebuild(); }));
+  });
+  $("cats").innerHTML = "";
+  CATLIST.forEach(k => {
+    const total = CARDS.filter(c => c.cat === k && st.secs.includes(c.sec)).length;
+    $("cats").appendChild(opt(CATNAME[k], total, st.cats.includes(k), on => { toggle(st.cats, k, on); rebuild(); }));
+  });
+  setSeg("dir", st.dir); setSeg("show", st.show); setSeg("order", st.order);
+  $("q").value = st.q;
+  const hc = $("show").children[1]; hc.textContent = "★ Moeilijk (" + hard.size + ")";
+}
+function opt(label, n, checked, cb) {
+  const l = document.createElement("label"); l.className = "opt";
+  const i = document.createElement("input"); i.type = "checkbox"; i.checked = checked;
+  i.onchange = () => cb(i.checked);
+  const t = document.createElement("span"); t.textContent = label;
+  const c = document.createElement("span"); c.className = "n"; c.textContent = n;
+  l.append(i, t, c); return l;
+}
+function toggle(arr, v, on) { const p = arr.indexOf(v); if (on && p < 0) arr.push(v); if (!on && p >= 0) arr.splice(p, 1); }
+function setSeg(id, v) { [...$(id).children].forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
+function seg(id, field, after) { [...$(id).children].forEach(b => b.onclick = () => { st[field] = b.dataset.v; after ? after() : rebuild(); }); }
+
+function show() {
+  // kaart direct (zonder animatie) terugdraaien, zodat het volgende antwoord nooit even zichtbaar is
+  card.style.transition = "none";
+  card.classList.remove("flip");
+  void card.offsetWidth;
+  card.style.transition = "";
+
+  $("sel").textContent = deck.length + " kaarten geselecteerd";
+  const hb = $("hard"), s1 = $("star1");
+  if (!deck.length) {
+    $("front").textContent = "Geen kaarten gevonden. Pas de keuzes aan de zijkant aan.";
+    $("front").className = "big sm"; $("back").textContent = ""; $("ex").textContent = "";
+    $("tagF").textContent = ""; $("tagB").textContent = "";
+    $("count").textContent = "0 / 0"; $("barfill").style.width = "0";
+    hb.disabled = true; hb.textContent = "☆ Markeer als moeilijk"; hb.classList.remove("on"); s1.style.display = "none";
+    $("note").textContent = ""; return;
+  }
+  s1.style.display = "";
+  const c = deck[i];
+  const front = st.dir === "fr" ? c.fr : c.nl, back = st.dir === "fr" ? c.nl : c.fr;
+  $("front").textContent = front;
+  $("front").className = "big" + (front.length > 80 ? " xs" : front.length > 34 ? " sm" : "");
+  $("back").className = "trans" + (back.length > 80 ? " xs" : "");
+  $("back").textContent = back;
+  $("ex").textContent = c.ex;
+  const tag = c.sec + " · " + (CATNAME[c.cat] || c.cat);
+  $("tagF").textContent = tag; $("tagB").textContent = tag;
+  $("count").textContent = (i + 1) + " / " + deck.length;
+  $("barfill").style.width = ((i + 1) / deck.length * 100) + "%";
+  hb.disabled = false;
+  paintHard();
+}
+function paintHard() {
+  if (!deck.length) return;
+  const on = hard.has(key(deck[i]));
+  $("hard").textContent = on ? "★ Moeilijk (tik om te verwijderen)" : "☆ Markeer als moeilijk";
+  $("hard").classList.toggle("on", on);
+  $("star1").classList.toggle("off", !on);
+}
+function toggleHard() {
+  if (!deck.length) return;
+  const k = key(deck[i]);
+  if (hard.has(k)) hard.delete(k); else hard.add(k);
+  saveHard(); paintHard();
+  $("show").children[1].textContent = "★ Moeilijk (" + hard.size + ")";
+}
+function flip() { if (deck.length) card.classList.toggle("flip"); }
+function go(d) { if (!deck.length) return; i = (i + d + deck.length) % deck.length; show(); }
+
+card.onclick = flip;
+$("flip").onclick = flip;
+$("next").onclick = () => go(1);
+$("prev").onclick = () => go(-1);
+$("hard").onclick = toggleHard;
+$("star1").onclick = e => { e.stopPropagation(); toggleHard(); };
+seg("dir", "dir", () => { setSeg("dir", st.dir); saveSt(); show(); });
+seg("show", "show"); seg("order", "order");
+$("reshuffle").onclick = () => { st.order = "shuffle"; rebuild(); };
+$("secAll").onclick = () => { st.secs = [...SECS]; rebuild(); };
+$("secNone").onclick = () => { st.secs = []; rebuild(); };
+$("catAll").onclick = () => { st.cats = [...CATLIST]; rebuild(); };
+$("catNone").onclick = () => { st.cats = []; rebuild(); };
+$("q").oninput = e => { st.q = e.target.value; rebuild(); };
+$("reset").onclick = () => { st = DEF(); rebuild(); };
+$("menubtn").onclick = () => document.body.classList.add("open");
+$("overlay").onclick = () => document.body.classList.remove("open");
+$("done").onclick = () => document.body.classList.remove("open");
+/* veeg naar links = volgende, naar rechts = vorige */
+(function () {
+  const sc = document.querySelector(".scene"); let x0 = 0, y0 = 0, t0 = 0;
+  sc.addEventListener("touchstart", e => { const t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive:true });
+  sc.addEventListener("touchend", e => {
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 800) { go(dx < 0 ? 1 : -1); }
+  }, { passive:true });
+})();
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); flip(); }
+  else if (e.key === "h" || e.key === "H") toggleHard();
+});
+
+/* lijst overzetten */
+const enc = a => btoa(unescape(encodeURIComponent(JSON.stringify(a))));
+const dec = t => JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
+$("mk").onclick = () => {
+  const code = enc([...hard]);
+  $("code").value = code; $("code").select();
+  try { navigator.clipboard.writeText(code).then(() => { $("syncmsg").textContent = hard.size + " kaarten, code gekopieerd."; }, () => {}); } catch (e) {}
+  $("syncmsg").textContent = hard.size + " kaarten in de code. Kopieer de code uit het vak.";
+};
+$("imp").onclick = () => {
+  try {
+    const arr = dec($("code").value);
+    if (!Array.isArray(arr)) throw new Error();
+    const valid = new Set(CARDS.map(key));
+    let added = 0;
+    arr.forEach(k => { if (typeof k === "string" && valid.has(k) && !hard.has(k)) { hard.add(k); added++; } });
+    saveHard(); rebuild(true);
+    $("syncmsg").textContent = added + " nieuwe kaarten toegevoegd.";
+  } catch (e) { $("syncmsg").textContent = "Deze code werkt niet. Kopieer hem opnieuw volledig."; }
+};
+
+rebuild();
+</script>
+</body>
+</html>
