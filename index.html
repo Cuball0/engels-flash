@@ -2,187 +2,715 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashcards – Engels &amp; Nederlands</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engels 6 DO | Studietool: Grammar en Flashcards</title>
 <style>
-  :root { --bg:#f4f1ec; --panel:#fffdf9; --ink:#1f2430; --muted:#7a7f8a; --accent:#2f6f6d; --accent2:#e0623f; --line:#e6e0d6; --card:#ffffff; --hard:#f6c445; --shadow:0 10px 30px rgba(30,36,48,.10); }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14171d; --panel:#1b1f27; --ink:#eceef2; --muted:#98a0ae; --accent:#5fb3ae; --accent2:#ff8a65; --line:#2b313c; --card:#1f242d; --shadow:0 10px 30px rgba(0,0,0,.4); }
-  }
-  * { box-sizing:border-box; }
-  html, body { height:100%; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
-  button { font:inherit; color:inherit; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-  input, textarea { font-size:16px; }
-  .app { display:flex; min-height:100%; }
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--ink:#1c2333;--muted:#5d6780;--line:#e1e6f0;
+  --brand:#3b5bdb;--brand-d:#2f49b0;--ok:#2b9348;--ok-bg:#e6f6ea;--bad:#d62839;--bad-bg:#fdeaec;
+  --gold:#e0a800;--silver:#8d99ae;--bronze:#b5651d;--warn-bg:#fff6dd;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10141f;--card:#192032;--ink:#e8ecf7;--muted:#9aa5c0;--line:#2a3350;
+  --brand:#7c93ff;--brand-d:#9bacff;--ok:#5fd17d;--ok-bg:#16301f;--bad:#ff6b7a;--bad-bg:#3a1a20;--warn-bg:#3a3217}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+#app{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:1.5rem}
+.stat span{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .08s,border-color .15s}
+.topic:hover{transform:translateY(-2px);border-color:var(--brand)}
+.topic h3{margin:0;font-size:1rem}
+.topic p{margin:0;color:var(--muted);font-size:.88rem}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
+.b-gold{background:var(--gold)}.b-silver{background:var(--silver)}.b-bronze{background:var(--bronze)}.b-none{background:var(--line);color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.bar.ok>i{background:var(--ok)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px}
+button:hover{border-color:var(--brand)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.primary:hover{background:var(--brand-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.danger{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-size:.78rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted)}
+.theory ul{margin:6px 0 0;padding-left:20px}
+.theory li{margin:4px 0}
+.theory code,.q code{background:var(--bg);padding:1px 6px;border-radius:6px}
+.qtext{font-size:1.2rem;margin:10px 0 16px;line-height:1.9}
+.qtext input{font:inherit;border:none;border-bottom:2px solid var(--brand);background:var(--bg);color:var(--ink);padding:2px 8px;min-width:9em;border-radius:6px 6px 0 0;outline:none;text-align:center}
+.qtext input:focus{background:var(--warn-bg)}
+.qtext input.ok{border-color:var(--ok);background:var(--ok-bg)}
+.qtext input.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.opt .k{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+.opt.sel{border-color:var(--brand)}
+.opt.sel .k{background:var(--brand);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin-top:16px;border-radius:12px;padding:12px 14px}
+.fb.ok{background:var(--ok-bg);border:1px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.fb b.t{display:block;margin-bottom:2px}
+.hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+.big{font-size:3rem;font-weight:800;line-height:1.1;margin:6px 0}
+.rev{border-top:1px solid var(--line);padding:10px 0}
+.rev:first-child{border-top:none}
+.rev .st{font-weight:700}
+.rev .st.ok{color:var(--ok)}.rev .st.bad{color:var(--bad)}
+.rev small{color:var(--muted)}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+.hist{width:100%;border-collapse:collapse;font-size:.9rem}
+.hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+footer{margin-top:30px;color:var(--muted);font-size:.82rem;text-align:center}
 
-  /* zijbalk */
-  aside { width:300px; flex:0 0 300px; background:var(--panel); border-right:1px solid var(--line); padding:20px 18px 28px; overflow-y:auto; height:100vh; height:100dvh; position:sticky; top:0; }
-  aside h2 { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:22px 0 8px; font-weight:700; }
-  .brand { font-size:1.15rem; font-weight:800; display:flex; align-items:center; gap:8px; }
-  .brand span { background:var(--accent); color:#fff; border-radius:8px; padding:2px 8px; font-size:.8rem; }
-  .seg { display:flex; background:var(--bg); border-radius:10px; padding:3px; gap:3px; }
-  .seg button { flex:1; border:none; background:none; padding:8px 6px; border-radius:8px; cursor:pointer; font-size:.85rem; color:var(--muted); }
-  .seg button.on { background:var(--card); color:var(--ink); font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.12); }
-  .opt { display:flex; align-items:center; gap:10px; padding:7px 4px; cursor:pointer; font-size:.92rem; border-radius:8px; }
-  .opt:hover { background:var(--bg); }
-  .opt input { accent-color:var(--accent); width:17px; height:17px; flex:none; }
-  .opt .n { margin-left:auto; color:var(--muted); font-size:.8rem; }
-  .links { display:flex; gap:12px; margin-bottom:4px; }
-  .links button { background:none; border:none; color:var(--accent); cursor:pointer; font-size:.8rem; padding:0; }
-  .search { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); font-size:.9rem; }
-  .side-btn { width:100%; padding:10px; margin-top:8px; border:1px solid var(--line); background:var(--bg); border-radius:10px; cursor:pointer; font-size:.9rem; }
-  details.sync { margin-top:22px; font-size:.85rem; color:var(--muted); }
-  details.sync summary { cursor:pointer; color:var(--accent); }
-  details.sync textarea { width:100%; margin:8px 0; border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--bg); color:var(--ink); font-size:.75rem; }
-  details.sync .row { display:flex; gap:8px; }
-  details.sync .row button { flex:1; padding:8px; border:1px solid var(--line); background:var(--bg); border-radius:8px; cursor:pointer; }
-
-  /* hoofdgedeelte */
-  main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; padding:20px 18px 40px; }
-  .tabs { width:100%; max-width:680px; margin-bottom:12px; }
-  .tabs button { font-size:1rem; padding:10px 6px; }
-  .top { width:100%; max-width:680px; display:flex; align-items:center; gap:12px; margin-bottom:14px; }
-  .menubtn { display:none; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:9px 13px; cursor:pointer; font-weight:600; }
-  .progress { flex:1; }
-  .progress .txt { display:flex; justify-content:space-between; font-size:.82rem; color:var(--muted); margin-bottom:5px; }
-  .progress .bar { height:6px; background:var(--line); border-radius:6px; overflow:hidden; }
-  .progress .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
-  .scene { width:100%; max-width:680px; perspective:1400px; }
-  .card { position:relative; width:100%; height:min(420px, 58vh); min-height:300px; cursor:pointer; transform-style:preserve-3d; transition:transform .5s cubic-bezier(.3,.7,.2,1); }
-  .card.flip { transform:rotateY(180deg); }
-  .face { position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--card); border-radius:22px; box-shadow:var(--shadow); border:1px solid var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:44px 28px 36px; overflow:auto; }
-  .back { transform:rotateY(180deg); border-top:5px solid var(--accent2); }
-  .front { border-top:5px solid var(--accent); }
-  .tag { position:absolute; top:14px; left:0; right:0; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .big { font-size:clamp(1.6rem, 5vw, 2.3rem); font-weight:700; line-height:1.2; }
-  .big.sm { font-size:clamp(1.25rem, 4vw, 1.7rem); }
-  .big.xs { font-size:clamp(1.05rem, 3.4vw, 1.35rem); }
-  .trans.xs { font-size:clamp(1.05rem, 3.4vw, 1.35rem); }
-  .trans { font-size:clamp(1.3rem, 4vw, 1.8rem); font-weight:700; color:var(--accent2); margin-bottom:18px; }
-  .ex { font-size:1.05rem; line-height:1.5; color:var(--muted); font-style:italic; }
-  .hint { position:absolute; bottom:12px; left:0; right:0; font-size:.75rem; color:var(--muted); }
-  .star { position:absolute; top:10px; right:14px; font-size:1.5rem; color:var(--hard); background:none; border:none; cursor:pointer; line-height:1; }
-  .star.off { color:var(--line); }
-  .controls { width:100%; max-width:680px; display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:10px; margin-top:18px; }
-  .controls button { padding:15px 8px; font-size:1rem; border-radius:14px; border:1px solid var(--line); background:var(--panel); cursor:pointer; }
-  .controls button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
-  .hardbtn { width:100%; max-width:680px; margin-top:10px; padding:13px; border-radius:14px; border:1px solid var(--line); background:var(--panel); cursor:pointer; font-size:.95rem; }
-  .hardbtn.on { background:rgba(246,196,69,.2); border-color:var(--hard); }
-  .hardbtn:disabled { opacity:.45; cursor:default; }
-  .note { width:100%; max-width:680px; font-size:.8rem; color:var(--muted); margin-top:12px; min-height:1em; }
-  .overlay { display:none; }
-  .done { display:none; }
-  .scene { touch-action:pan-y; }
-
-  @media (max-width: 880px) {
-    aside { position:fixed; left:0; top:0; z-index:20; transform:translateX(-102%); transition:transform .25s; box-shadow:var(--shadow); width:min(330px, 90vw); padding-bottom:90px; overscroll-behavior:contain; }
-    body.open aside { transform:none; }
-    body.open { overflow:hidden; }
-    body.open .overlay { display:block; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:10; }
-    .menubtn { display:block; white-space:nowrap; }
-    .opt { padding:11px 6px; font-size:1rem; }
-    .seg button { padding:11px 6px; font-size:.9rem; }
-    .side-btn { padding:13px; }
-    .done { display:block; position:fixed; left:0; bottom:0; width:min(330px, 90vw); padding:12px 18px calc(12px + env(safe-area-inset-bottom)); background:var(--panel); border-top:1px solid var(--line); z-index:21; transform:translateX(-102%); transition:transform .25s; }
-    body.open .done { transform:none; }
-    .done button { width:100%; padding:14px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-weight:700; font-size:1rem; cursor:pointer; }
-    main { padding:12px 12px calc(16px + env(safe-area-inset-bottom)); }
-    .top { margin-bottom:10px; }
-    .card { height:clamp(260px, 50vh, 460px); height:clamp(260px, 50dvh, 460px); min-height:0; }
-    .face { padding:40px 18px 34px; border-radius:18px; }
-    .tag { font-size:.66rem; padding:0 40px; }
-    .controls { margin-top:14px; gap:8px; }
-    .controls button { padding:18px 6px; font-size:1.1rem; }
-    .hardbtn { padding:15px; }
-  }
+/* ---- flashcards ---- */
+.nav{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:16px}
+.nav button{flex:1;border:none;background:none;padding:10px 8px;border-radius:9px;color:var(--muted);font-weight:600}
+.nav button.on{background:var(--brand);color:#fff}
+.nav button:hover{border-color:transparent}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:none;background:none;padding:8px 6px;border-radius:8px;color:var(--muted);font-size:.9rem}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg button:hover{border-color:transparent}
+.fch{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:700}
+.fclinks{display:flex;gap:12px;margin-bottom:4px}
+.fclinks button{background:none;border:none;color:var(--brand);padding:0;font-size:.85rem}
+.fcopt{display:flex;align-items:center;gap:10px;padding:7px 4px;cursor:pointer;font-size:.95rem;border-radius:8px}
+.fcopt:hover{background:var(--bg)}
+.fcopt input{accent-color:var(--brand);width:17px;height:17px;flex:none}
+.fcopt .n{margin-left:auto;color:var(--muted);font-size:.8rem}
+.fcin{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.fcsync textarea{width:100%;margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);font-size:.8rem}
+details>summary{cursor:pointer;color:var(--brand);font-weight:600}
+.fc-scene{perspective:1400px;touch-action:pan-y}
+.fc-card{position:relative;width:100%;height:min(380px,55vh);min-height:280px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.fc-card.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:20px;border:1px solid var(--line);border-top:5px solid var(--brand);box-shadow:0 10px 30px rgba(30,36,48,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:46px 24px 38px;overflow:auto}
+.fc-back{transform:rotateY(180deg);border-top-color:#e0623f}
+.fc-tag{position:absolute;top:14px;left:0;right:0;padding:0 44px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fc-big{font-size:clamp(1.6rem,5vw,2.3rem);font-weight:700;line-height:1.2}
+.fc-big.sm{font-size:clamp(1.25rem,4vw,1.7rem)}
+.fc-big.xs{font-size:clamp(1.05rem,3.4vw,1.35rem)}
+.fc-trans{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:700;color:#e0623f;line-height:1.3}
+.fc-trans.xs{font-size:clamp(1.05rem,3.4vw,1.35rem)}
+.fc-hint{position:absolute;bottom:12px;left:0;right:0;font-size:.75rem;color:var(--muted)}
+.fc-star{position:absolute;top:10px;right:14px;font-size:1.5rem;color:#f6c445;background:none;border:none;line-height:1;padding:4px}
+.fc-star.off{color:var(--line)}
+.fc-star:hover{border-color:transparent}
+.fc-ctrl{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin-top:16px}
+.fc-ctrl button{padding:15px 8px;font-size:1rem;border-radius:14px}
+.fc-hard{width:100%;margin-top:10px;padding:13px;border-radius:14px}
+.fc-hard.on{background:rgba(246,196,69,.2);border-color:#f6c445}
+@media (max-width:600px){.fc-card{height:clamp(260px,50vh,440px)}.fc-ctrl button{padding:18px 6px;font-size:1.1rem}}
 </style>
 </head>
 <body>
-<div class="overlay" id="overlay"></div>
-<div class="done"><button id="done">Klaar, toon kaarten</button></div>
-<div class="app">
-<aside id="side">
-  <div class="brand"><span>FC</span> Flashcards</div>
-
-  <h2>Richting</h2>
-  <div class="seg" id="dir">
-    <button data-v="fr" class="on">Engels → NL</button>
-    <button data-v="nl">NL → Engels</button>
-  </div>
-
-  <h2>Hoofdstukken</h2>
-  <div class="links"><button id="secAll">alles</button><button id="secNone">niets</button></div>
-  <div id="secs"></div>
-
-  <h2>Soort woorden</h2>
-  <div class="links"><button id="catAll">alles</button><button id="catNone">niets</button></div>
-  <div id="cats"></div>
-
-  <h2>Welke kaarten</h2>
-  <div class="seg" id="show">
-    <button data-v="all" class="on">Alle</button>
-    <button data-v="hard">★ Moeilijk</button>
-    <button data-v="easy">Rest</button>
-  </div>
-
-  <h2>Volgorde</h2>
-  <div class="seg" id="order">
-    <button data-v="fixed" class="on">Vast</button>
-    <button data-v="shuffle">Door elkaar</button>
-  </div>
-  <button class="side-btn" id="reshuffle">Opnieuw husselen</button>
-
-  <h2>Zoeken</h2>
-  <input class="search" id="q" type="search" placeholder="Zoek een woord…">
-
-  <button class="side-btn" id="reset">Alle filters wissen</button>
-
-  <details class="sync">
-    <summary>Moeilijke lijst overzetten naar een ander toestel</summary>
-    <p>1) Tik op <b>Code maken</b> en kopieer de code (bv. naar jezelf via WhatsApp).<br>2) Plak de code op het andere toestel en tik op <b>Importeren</b>. De kaarten worden toegevoegd aan de lijst die daar al staat.</p>
-    <textarea id="code" rows="4" placeholder="Code komt hier of plak hier een code"></textarea>
-    <div class="row"><button id="mk">Code maken</button><button id="imp">Importeren</button></div>
-    <div id="syncmsg"></div>
-  </details>
-</aside>
-
-<main>
-  <div class="seg tabs" id="tabs"><button data-v="en" class="on">Engels</button><button data-v="nl">Nederlands</button></div>
-  <div class="top">
-    <button class="menubtn" id="menubtn">☰ Kiezen</button>
-    <div class="progress">
-      <div class="txt"><span id="count"></span><span id="sel"></span></div>
-      <div class="bar"><i id="barfill"></i></div>
-    </div>
-  </div>
-
-  <div class="scene"><div class="card" id="card">
-    <div class="face front">
-      <div class="tag" id="tagF"></div>
-      <button class="star off" id="star1" title="Moeilijk">★</button>
-      <div class="big" id="front"></div>
-      <div class="hint" id="hint">tik om te draaien · veeg voor de volgende</div>
-    </div>
-    <div class="face back">
-      <div class="tag" id="tagB"></div>
-      <div class="trans" id="back"></div>
-      <div class="ex" id="ex"></div>
-    </div>
-  </div></div>
-
-  <div class="controls">
-    <button id="prev">←</button>
-    <button id="flip" class="primary">Draai om</button>
-    <button id="next">→</button>
-  </div>
-  <button class="hardbtn" id="hard">☆ Markeer als moeilijk</button>
-  <div class="note" id="note"></div>
-</main>
-</div>
-
+<div id="app"></div>
 <script>
-const RAW = {
+"use strict";
+/* ================= DATA ================= */
+function M(q,o,a,e){return {t:"mc",q:q,o:o,a:a,e:e};}
+function F(q,a,e){return {t:"fill",q:q,a:a,e:e};}
+
+var TOPICS=[
+/* ---------- FILE 1 ---------- */
+{id:"pres",file:"File 1",title:"Present Simple vs Present Continuous",desc:"Gewoontes tegenover nu bezig, stative verbs, toekomst met present.",
+theory:[
+"<b>Present Simple</b>: gewoontes, feiten, toestanden, dienstregelingen. Signaal: always, usually, every day, never.",
+"<b>Present Continuous</b> (am/is/are + V-ing): nu bezig, tijdelijk, veranderend, ergerlijke gewoonte met <i>always</i>. Signaal: now, at the moment, these days, Look!",
+"<b>Stative verbs</b> (know, understand, like, want, need, believe, belong) krijgen geen -ing vorm.",
+"3e persoon: +s, +es (na s, sh, ch, x, o), y wordt ies. Ontkenning en vraag met do/does + infinitief."],
+qs:[
+M("Look! The children ___ in the garden.",["play","are playing","plays","is playing"],1,"'Look!' wijst op iets dat nu bezig is: Present Continuous. 'The children' is meervoud, dus are playing."),
+M("My father ___ to work by train every day.",["is going","go","goes","going"],2,"Dagelijkse gewoonte: Present Simple. 3e persoon enkelvoud: go wordt goes."),
+M("I ___ what you mean.",["am understanding","understand","understanding","understands"],1,"'Understand' is een stative verb en krijgt geen -ing vorm."),
+M("Which sentence expresses that the speaker is annoyed?",["My brother always plays loud music.","My brother is always playing loud music.","My brother has always played loud music.","My brother always played loud music."],1,"Present Continuous met always drukt ergernis uit over een herhaalde gewoonte."),
+M("The train to Brussels ___ at 8.12 tomorrow.",["leaves","is going to leave","has left","left"],0,"Dienstregeling: Present Simple, ook voor de toekomst."),
+M("Water ___ at 0 degrees Celsius.",["is freezing","freezes","freeze","has frozen"],1,"Algemene waarheid: Present Simple."),
+M("Which sentence is correct?",["She doesn't likes pizza.","She don't like pizza.","She doesn't like pizza.","She isn't liking pizza."],2,"Na doesn't komt de infinitief zonder -s. Like is bovendien een stative verb."),
+F("She usually ___ (drink) tea, but today she ___ (drink) coffee.",[["drinks"],["is drinking","'s drinking"]],"Gewoonte (usually): Present Simple. Vandaag, nu: Present Continuous."),
+F("I ___ (not / like) horror films.",[["don't like","do not like"]],"Ontkenning Present Simple: don't + infinitief."),
+F("___ she ___ (speak) French?",[["does"],["speak"]],"Vraag Present Simple: Does + onderwerp + infinitief."),
+F("Be quiet! The baby ___ (sleep).",[["is sleeping"]],"Nu bezig: Present Continuous."),
+F("The climate ___ (get) warmer every year.",[["is getting"]],"Een veranderende situatie: Present Continuous."),
+F("My cousin ___ (stay) with us this week because his flat is being painted.",[["is staying"]],"Tijdelijke situatie: Present Continuous."),
+F("Plants ___ (need) water and light.",[["need"]],"Algemeen feit en stative verb: Present Simple."),
+F("He ___ (not / understand) the question, so he ___ (ask) the teacher for help right now.",[["doesn't understand","does not understand"],["is asking"]],"Understand is stative (Present Simple). 'Right now' vraagt Present Continuous.")
+]},
+
+{id:"pp",file:"File 1",title:"Present Perfect",desc:"For/since, ever/never, just/already/yet, been tegenover gone.",
+theory:[
+"<b>Vorm</b>: have/has + voltooid deelwoord (past participle).",
+"<b>Gebruik</b>: situatie die nog duurt (for/since), ervaring (ever, never), gevolg nu (lost my keys), recent nieuws (just), periode die nog niet voorbij is (this week).",
+"<b>for</b> + duur, <b>since</b> + beginpunt. <b>been</b> = geweest en terug, <b>gone</b> = naartoe en er nu nog.",
+"Nooit met een afgelopen tijdsaanduiding (yesterday, last week, ago, in 2010): dan Past Simple."],
+qs:[
+M("I ___ to Italy three times.",["have been","have gone","went","am going"],0,"Ervaring zonder tijdstip: Present Perfect. 'Been' omdat je terug bent."),
+M("She has lived in Ghent ___ 2018.",["for","since","during","ago"],1,"Since + beginpunt (2018)."),
+M("They've been married ___ twenty years.",["since","for","from","ago"],1,"For + duur (twenty years)."),
+M("Which sentence is correct?",["I have seen him yesterday.","I saw him yesterday.","I have saw him yesterday.","I see him yesterday."],1,"Met yesterday (afgelopen tijdstip) gebruik je de Past Simple."),
+M("Have you ___ been to Japan?",["yet","already","ever","since"],2,"Ever gebruik je in vragen over ervaring."),
+M("I haven't finished my homework ___.",["yet","already","ago","ever"],0,"Yet staat in ontkennende zinnen en vragen, meestal achteraan."),
+M("Look at his arm! He ___ it, so he can't play tennis.",["has broken","breaks","was breaking","is breaking"],0,"Een gebeurtenis uit het verleden met een gevolg nu: Present Perfect."),
+F("We ___ (know) each other since primary school.",[["have known"]],"Know is stative, dus Present Perfect Simple met since."),
+F("She ___ (just / leave) the building.",[["has just left"]],"Just staat tussen have/has en het voltooid deelwoord."),
+F("I ___ (never / eat) sushi.",[["have never eaten"]],"Eat, ate, eaten."),
+F("How long ___ you ___ (live) here?",[["have"],["lived","been living"]],"'How long' met een situatie die nog duurt: Present Perfect (Continuous)."),
+F("___ you ___ (finish) your essay yet?",[["have"],["finished"]],"Vraag Present Perfect: Have + onderwerp + voltooid deelwoord."),
+F("He ___ (not / call) me this week.",[["hasn't called","has not called"]],"This week is een periode die nog niet voorbij is."),
+F("My brother ___ (lose) his wallet, so he is looking for it everywhere.",[["has lost"]],"Gevolg nu: hij zoekt ernaar."),
+F("It ___ (be) a long time since we last met.",[["has been"]],"'It has been a long time since ...' is een vaste constructie.")
+]},
+
+{id:"ppc",file:"File 1",title:"Present Perfect Continuous",desc:"Duur en activiteit tegenover resultaat, stative verbs.",
+theory:[
+"<b>Vorm</b>: have/has been + V-ing.",
+"<b>Gebruik</b>: handeling die begon in het verleden en nog bezig is (nadruk op duur), of net gestopt is met zichtbaar gevolg.",
+"<b>Present Perfect Simple</b> legt de nadruk op het resultaat of aantal (I've read 3 chapters). <b>Continuous</b> op de activiteit en duur (I've been reading all day).",
+"Stative verbs (know, own, like) hebben geen continuous: I have known her for years."],
+qs:[
+M("I'm exhausted. I ___ all day.",["have been running","ran","am running","run"],0,"Activiteit met duur en zichtbaar gevolg: Present Perfect Continuous."),
+M("She ___ this house for ten years.",["has been owning","has owned","owns","is owning"],1,"Own is een stative verb: Present Perfect Simple."),
+M("Which sentence emphasises the result (the number)?",["I've been writing emails.","I've written three emails.","I was writing emails.","I write emails."],1,"Een aantal wijst op het resultaat: Present Perfect Simple."),
+M("How long ___ for the bus?",["do you wait","are you waiting","have you been waiting","did you wait"],2,"'How long' met een handeling die nog bezig is: Present Perfect Continuous."),
+M("Your hands are covered in paint. ___ ?",["Did you paint","Have you been painting","Are you painting","Do you paint"],1,"Net gestopt met een zichtbaar gevolg: Present Perfect Continuous."),
+M("Which sentence is correct?",["I have been knowing him for years.","I have known him for years.","I am knowing him for years.","I know him since years."],1,"Know is stative: geen continuous."),
+M("She's out of breath. She ___.",["has been running","was running","runs","has ran"],0,"Zichtbaar gevolg van een activiteit die net gestopt is."),
+F("They ___ (play) football for two hours.",[["have been playing"]],"Duur (for two hours): Present Perfect Continuous."),
+F("It ___ (rain) all morning.",[["has been raining"]],"It is 3e persoon enkelvoud: has been raining."),
+F("I ___ (learn) French since September.",[["have been learning"]],"Since + beginpunt met een activiteit die nog duurt."),
+F("How long ___ he ___ (study) English?",[["has"],["been studying"]],"Present Perfect Continuous vraag: has + onderwerp + been + V-ing."),
+F("Why are your eyes red? ___ you ___ (cry)?",[["have"],["been crying"]],"Net gestopt met zichtbaar gevolg."),
+F("We ___ (not / wait) long.",[["haven't been waiting","have not been waiting"]],"Ontkenning: haven't been + V-ing."),
+F("She ___ (work) here for three years. She ___ (write) six reports already.",[["has been working"],["has written"]],"Duur: continuous. Aantal (six reports): simple."),
+F("I ___ (read) this book all week but I ___ (not / finish) it yet.",[["have been reading"],["haven't finished","have not finished"]],"Activiteit (continuous) tegenover resultaat (simple, yet).")
+]},
+
+{id:"psvspp",file:"File 1",title:"Past Simple vs Present Perfect",desc:"Afgerond met tijdstip tegenover band met nu.",
+theory:[
+"<b>Past Simple</b>: afgerond, vaak met tijdstip (yesterday, ago, in 2010, last week, when).",
+"<b>Present Perfect</b>: geen tijdstip, band met nu, of periode die nog niet voorbij is (for, since, ever, never, this week).",
+"Een persoon die gestorven is of een plaats waar je niet meer woont: Past Simple.",
+"Vragen met <i>When ...?</i> en <i>What time ...?</i> staan altijd in de Past Simple."],
+qs:[
+M("I ___ my keys yesterday.",["lost","have lost","lose","am losing"],0,"Yesterday is een afgelopen tijdstip: Past Simple."),
+M("When ___ you ___ her?",["have / met","did / meet","did / met","do / meet"],1,"'When' vraagt naar een tijdstip: Past Simple. Na did komt de infinitief."),
+M("She ___ in London for five years, but she moved to Paris last year.",["has lived","lived","has been living","was living"],1,"De periode is afgesloten (ze woont er niet meer): Past Simple."),
+M("Shakespeare ___ many plays.",["has written","wrote","writes","had written"],1,"Shakespeare leeft niet meer: Past Simple."),
+M("Which sentence is correct?",["Have you seen the film last night?","Did you see the film last night?","Do you see the film last night?","Are you seeing the film last night?"],1,"Last night is een afgelopen tijdstip: Past Simple."),
+M("Peter ___ ill since Monday.",["was","has been","is being","had been"],1,"Since + beginpunt, nog steeds ziek: Present Perfect."),
+M("Have you ever ___ to London?",["been","went","was","gone"],0,"Ervaring: have + been. Gone zou betekenen dat je er nu nog bent."),
+F("I ___ (see) that film two weeks ago.",[["saw"]],"Two weeks ago: Past Simple."),
+F("___ you ever ___ (try) Thai food?",[["have"],["tried"]],"Ervaring zonder tijdstip: Present Perfect."),
+F("We ___ (move) to this house in 2012.",[["moved"]],"In 2012 is een afgelopen tijdstip."),
+F("They ___ (live) here since 2012.",[["have lived","have been living"]],"Since 2012 en ze wonen er nog."),
+F("She ___ (already / do) her homework.",[["has already done"]],"Already met een band met nu: Present Perfect."),
+F("Mozart ___ (die) in 1791.",[["died"]],"Een afgelopen tijdstip."),
+F("I ___ (not / see) him since last summer.",[["haven't seen","have not seen"]],"Since last summer: Present Perfect."),
+F("What time ___ you ___ (get) up this morning?",[["did"],["get"]],"'What time' vraagt naar een tijdstip: Past Simple.")
+]},
+
+{id:"pspc",file:"File 1",title:"Past Simple vs Past Continuous",desc:"Onderbroken handelingen, gelijktijdig bezig, achtergrond van een verhaal.",
+theory:[
+"<b>Past Continuous</b> (was/were + V-ing): bezig op een moment in het verleden, de lange handeling of achtergrond.",
+"<b>Past Simple</b>: de korte, onderbrekende of afgeronde handeling.",
+"<i>While</i> staat meestal bij de Past Continuous, <i>when</i> bij de korte handeling.",
+"Twee handelingen die tegelijk bezig waren: beide Past Continuous."],
+qs:[
+M("I ___ TV when the phone rang.",["watched","was watching","have watched","watch"],1,"De lange handeling (tv kijken) wordt onderbroken door de korte (rang)."),
+M("While she ___ dinner, he set the table.",["cooked","was cooking","has cooked","cooks"],1,"Twee handelingen tegelijk: while + Past Continuous."),
+M("At 9 o'clock last night I ___ a book.",["read","was reading","have read","had read"],1,"Bezig op een bepaald moment in het verleden."),
+M("He ___ his leg while he ___ football.",["broke / was playing","was breaking / played","broke / played","was breaking / was playing"],0,"Korte handeling (breken) tijdens een lange (spelen)."),
+M("Which sentence is correct?",["When I arrived, they had dinner.","When I arrived, they were having dinner.","When I was arriving, they had dinner.","When I arrived, they are having dinner."],1,"Bij aankomst waren ze al bezig met eten: Past Continuous."),
+M("What ___ you ___ at 8 pm yesterday?",["did / do","were / doing","have / done","are / doing"],1,"Een specifiek moment in het verleden."),
+M("She ___ out of the window when she saw the accident.",["looked","was looking","has looked","looks"],1,"Lange handeling die onderbroken werd door een korte (saw)."),
+F("I ___ (walk) in the park when it began to rain.",[["was walking"]],"Lange handeling, onderbroken door 'began'."),
+F("While we ___ (have) lunch, the lights went out.",[["were having"]],"While + Past Continuous. We is meervoud: were."),
+F("He ___ (fall) asleep while he ___ (watch) a film.",[["fell"],["was watching"]],"Korte handeling: fell. Lange handeling: was watching."),
+F("What ___ you ___ (do) when I called you?",[["were"],["doing"]],"Bezig toen ik belde: Past Continuous."),
+F("It ___ (snow) heavily, so we ___ (stay) at home.",[["was snowing"],["stayed"]],"Achtergrond: was snowing. Afgeronde beslissing: stayed."),
+F("She ___ (not / listen) while the teacher ___ (explain) the rule.",[["wasn't listening","was not listening"],["was explaining"]],"Twee handelingen tegelijk: beide Past Continuous."),
+F("I ___ (meet) my best friend while I ___ (travel) in Spain.",[["met"],["was travelling","was traveling"]],"Korte handeling (meeting) tijdens een lange (travelling)."),
+F("The phone ___ (ring) while I ___ (take) a shower.",[["rang"],["was taking"]],"De telefoon belde (kort) terwijl ik onder de douche stond (lang).")
+]},
+
+{id:"ppf",file:"File 1",title:"Past Perfect",desc:"Voorvoorbijheid: eerst had + pp, daarna Past Simple.",
+theory:[
+"<b>Vorm</b>: had + voltooid deelwoord (voor alle personen).",
+"<b>Gebruik</b>: de handeling die <u>eerder</u> gebeurde dan een andere handeling in het verleden.",
+"<b>Signaalwoorden</b>: before, after, already, by the time, until, as soon as, never ... before.",
+"Eerst Past Perfect, daarna Past Simple: When I arrived, the train <i>had left</i>."],
+qs:[
+M("When we arrived, the film ___.",["has already started","had already started","already started","was already starting"],1,"Het begin van de film gebeurde vóór onze aankomst."),
+M("She was sad because she ___ her job.",["lost","had lost","has lost","was losing"],1,"Eerst haar job verliezen, daarna verdrietig zijn."),
+M("After he ___ dinner, he watched TV.",["has eaten","had eaten","ate","was eating"],1,"After + Past Perfect voor de eerste handeling."),
+M("I didn't know him. I ___ him before.",["never met","had never met","have never met","was never meeting"],1,"Verleden tijd (didn't know) en 'before': Past Perfect."),
+M("He ___ the exam because he hadn't studied.",["failed","had failed","fails","was failing"],0,"Het niet studeren (Past Perfect) is de oorzaak, het falen is de Past Simple."),
+M("Which event happened first? 'When I got to the party, Anna had left.'",["I got to the party","Anna left","They happened at the same time","We can't know"],1,"Had left is Past Perfect: dat gebeurde eerst."),
+M("Which sentence is correct?",["By the time I arrived, she left.","By the time I arrived, she had left.","By the time I arrived, she has left.","By the time I arrived, she leaves."],1,"By the time + Past Simple, met Past Perfect voor wat eerder gebeurde."),
+F("I ___ (never / see) such a big dog before I visited my uncle.",[["had never seen"]],"Never ... before in het verleden: Past Perfect."),
+F("By the time the police arrived, the thieves ___ (disappear).",[["had disappeared"]],"De dieven verdwenen eerst."),
+F("She ___ (not / eat) anything all day, so she was starving.",[["hadn't eaten","had not eaten"]],"Oorzaak, eerder dan 'was starving'."),
+F("After they ___ (finish) the project, they went on holiday.",[["had finished"]],"After + Past Perfect."),
+F("___ you ___ (hear) the news before I told you?",[["had"],["heard"]],"Vraag Past Perfect: Had + onderwerp + voltooid deelwoord."),
+F("He ___ (lose) his phone, so he borrowed mine.",[["had lost"]],"Eerst verliezen, daarna lenen."),
+F("When I got to the station, the train ___ (leave) and I ___ (have) to wait an hour.",[["had left"],["had to"]],"Had left (eerder), had to (Past Simple van have to)."),
+F("They ___ (be) married for ten years before they ___ (move) abroad.",[["had been"],["moved"]],"Eerst getrouwd zijn, daarna verhuizen.")
+]},
+
+{id:"used",file:"File 1",title:"Used to en be used to",desc:"Gewoontes vroeger tegenover gewend zijn aan.",
+theory:[
+"<b>used to + infinitief</b>: gewoonte of toestand in het verleden die nu niet meer waar is. Ontkenning en vraag: <i>didn't use to</i>, <i>Did you use to ...?</i> (zonder d).",
+"<b>would</b> kan ook voor herhaalde handelingen in het verleden, maar niet voor toestanden (I used to have a dog, niet I would have).",
+"<b>be/get used to + V-ing of zelfstandig naamwoord</b>: gewend zijn aan / wennen aan.",
+"Used to bestaat enkel in de verleden tijd."],
+qs:[
+M("When I was little, I ___ play with Lego every day.",["use to","used to","am used to","was used to"],1,"Gewoonte in het verleden: used to + infinitief."),
+M("She ___ like spinach, but now she loves it.",["didn't used to","didn't use to","not used to","wasn't used to"],1,"Ontkenning: didn't + use to (zonder d)."),
+M("I'm ___ up early; I've done it for years.",["used to get","used to getting","use to get","used getting"],1,"Be used to + V-ing: gewend zijn aan."),
+M("Did you ___ live in Antwerp?",["used to","use to","be used to","using to"],1,"Na did komt use to."),
+M("There ___ a cinema on this corner, but it's a supermarket now.",["is used to be","used to be","use to be","was used to be"],1,"Toestand in het verleden: used to be."),
+M("Which sentence is correct?",["I used to going swimming every week.","I would have a bike when I was ten.","We would go to the sea every summer when I was little.","I am used to swim in the sea."],2,"Would kan voor herhaalde handelingen, niet voor toestanden zoals een fiets hebben."),
+M("He's moved to the UK. He's still not ___ on the left.",["used to drive","used to driving","use to driving","used driving"],1,"Be used to + V-ing."),
+F("We ___ (live) in a small village when I was a child.",[["used to live"]],"Toestand in het verleden die niet meer geldt."),
+F("___ you ___ (play) the piano when you were young?",[["did"],["use to play"]],"Vraag: Did + onderwerp + use to + infinitief."),
+F("I'm not ___ (drive) on the left yet.",[["used to driving"]],"Be used to + V-ing."),
+F("She ___ (eat) meat, but now she's a vegetarian.",[["used to eat"]],"Vroeger wel, nu niet meer."),
+F("It took me a while to get ___ (live) alone.",[["used to living"]],"Get used to + V-ing: wennen aan."),
+F("My grandfather ___ (smoke), but he gave up ten years ago.",[["used to smoke"]],"Used to + infinitief."),
+F("Students in my school ___ (not / have) laptops, but now everyone does.",[["didn't use to have","did not use to have"]],"Ontkenning: didn't use to + infinitief."),
+F("I ___ (be) afraid of dogs when I was little.",[["used to be"]],"Used to be: een toestand in het verleden.")
+]},
+
+/* ---------- FILE 2 ---------- */
+{id:"fut",file:"File 2",title:"Talking about the future",desc:"Will, going to, present continuous, present simple en tijdsbijzinnen.",
+theory:[
+"<b>will</b>: spontane beslissing, mening of voorspelling (I think ...), belofte, aanbod.",
+"<b>going to</b>: plan of voornemen dat al bestond; voorspelling met bewijs (Look at those clouds!).",
+"<b>Present Continuous</b>: vaste afspraak (met tijd en plaats). <b>Present Simple</b>: dienstregeling.",
+"Na <i>when, as soon as, before, after, until, if</i> staat de Present Simple, nooit will."],
+qs:[
+M("Look at those clouds! It ___ rain.",["will","is going to","is","shall"],1,"Voorspelling met bewijs nu: going to."),
+M("The phone's ringing. - I ___ get it.",["am going to","will","am getting","get"],1,"Spontane beslissing: will ('ll)."),
+M("I ___ the dentist at 4 pm tomorrow; I've made an appointment.",["will see","am seeing","see","am going see"],1,"Vaste afspraak: Present Continuous."),
+M("The film ___ at 20.30.",["starts","will be starting","is going to starting","started"],0,"Programma: Present Simple."),
+M("I think Belgium ___ the match.",["will win","wins","is winning","won"],0,"Voorspelling op basis van een mening (I think): will."),
+M("I'll call you as soon as I ___ home.",["will get","get","am getting","got"],1,"Na as soon as staat de Present Simple."),
+M("Which sentence is correct?",["If it will rain, we stay at home.","If it rains, we'll stay at home.","If it rains, we stay at home tomorrow will.","If it will rains, we'll stay at home."],1,"If-zin: Present Simple in de bijzin, will in de hoofdzin."),
+M("Next year I ___ study medicine. I've already applied.",["will","am going to","study","shall"],1,"Een plan dat al beslist is: going to."),
+F("I promise I ___ (not / tell) anyone.",[["won't tell","will not tell"]],"Belofte: will."),
+F("We ___ (fly) to Rome on Friday. Here are our tickets.",[["are flying"]],"Een geregelde afspraak: Present Continuous."),
+F("When she ___ (arrive), I ___ (cook) dinner for her.",[["arrives"],["will cook","'ll cook","am going to cook"]],"Na when: Present Simple. Hoofdzin: will of going to."),
+F("The next train ___ (leave) at 10.15.",[["leaves"]],"Dienstregeling."),
+F("Careful! You ___ (fall)!",[["are going to fall"]],"Voorspelling met bewijs nu."),
+F("___ you ___ (go) to the party on Saturday? - Yes, I've already bought an outfit.",[["are"],["going","going to go"]],"Een plan of afspraak: are you going (to go)."),
+F("Wait! I ___ (help) you with those bags.",[["will help"]],"Spontaan aanbod: will."),
+F("Before you ___ (leave), please switch off the lights.",[["leave"]],"Na before: Present Simple.")
+]},
+
+/* ---------- FILE 3 ---------- */
+{id:"fp",file:"File 3",title:"Future Perfect Simple",desc:"Will have + voltooid deelwoord, by + tijdstip.",
+theory:[
+"<b>Vorm</b>: will have + voltooid deelwoord. Ontkenning: won't have + pp. Vraag: Will you have ...?",
+"<b>Gebruik</b>: iets dat afgerond zal zijn vóór een bepaald moment in de toekomst.",
+"<b>Signaalwoorden</b>: by + tijdstip (by Friday, by 2030), by then, by the time, in two years' time.",
+"Na <i>by the time</i> en <i>before</i> staat de Present Simple. <i>By</i> = uiterlijk op, <i>until</i> = tot dan (blijft duren)."],
+qs:[
+M("By 2030 I ___ my studies.",["will finish","will have finished","am finishing","have finished"],1,"Afgerond vóór een toekomstig moment: Future Perfect."),
+M("She ___ the report by Friday.",["will write","will have written","is writing","has written"],1,"By Friday: tegen dan af."),
+M("By next month, they ___ married for 25 years.",["will be","will have been","are","have been"],1,"Tegen dan is de periode volledig: will have been."),
+M("Which sentence is correct?",["By the time he will arrive, we will have eaten.","By the time he arrives, we will have eaten.","By the time he arrives, we have eaten.","By the time he arrived, we will have eaten."],1,"Na by the time: Present Simple."),
+M("___ the train ___ by the time we get to the station?",["Will / leave","Will / have left","Is / leaving","Does / leave"],1,"Vraag: Will + onderwerp + have + pp."),
+M("In two years' time, I ___ my driving licence.",["will get","will have got","am getting","get"],1,"Tegen dan reeds behaald: Future Perfect (will have got/gotten)."),
+M("Which signal word typically goes with the Future Perfect?",["by the end of the year","at the moment","every day","last year"],0,"'By + toekomstig tijdstip' wijst op de Future Perfect."),
+F("By 6 pm, I ___ (finish) my homework.",[["will have finished"]],"By 6 pm: tegen dan klaar."),
+F("By the end of the year, he ___ (save) 5,000 euros.",[["will have saved"]],"Tegen het einde van het jaar."),
+F("They ___ (not / complete) the building by next May.",[["won't have completed","will not have completed"]],"Ontkenning: won't have + pp."),
+F("By the time we arrive, the match ___ (start).",[["will have started"]],"Na by the time: Present Simple (arrive), hoofdzin: Future Perfect."),
+F("Next summer, we ___ (live) here for ten years.",[["will have lived"]],"Tegen dan is het tien jaar."),
+F("___ you ___ (read) the book by Monday?",[["will"],["have read"]],"Vraag Future Perfect."),
+F("By the time you wake up, I ___ (leave).",[["will have left"]],"Ik ben vertrokken vóór jij wakker wordt."),
+F("By 2040, scientists ___ (find) a cure for many diseases.",[["will have found"]],"Find, found, found.")
+]},
+
+/* ---------- FILE 4 ---------- */
+{id:"sa1",file:"File 4",title:"Semi-auxiliaries: have to, need, be able to, be allowed to",desc:"Verplichting, noodzaak, vermogen en toestemming in alle tijden.",
+theory:[
+"<b>have to</b> = moeten (regel van buiten): had to, will have to, don't have to. <b>mustn't</b> = verboden, <b>don't have to</b> = niet hoeven.",
+"<b>need to</b> / <b>needn't</b> = nodig. <b>needn't have + pp</b>: het was niet nodig, maar je deed het wel.",
+"<b>be able to</b> = kunnen, in alle tijden. Eén specifiek succes in het verleden: was able to (niet could).",
+"<b>be allowed to</b> = mogen: wasn't allowed to, will be allowed to."],
+qs:[
+M("You ___ wear a seatbelt. It's the law.",["have to","don't have to","are able to","would rather"],0,"Verplichting door een wet."),
+M("You ___ park here. It's forbidden.",["don't have to","mustn't","needn't","are able to"],1,"Mustn't = het is verboden."),
+M("You ___ come with me if you don't want to. It's your choice.",["mustn't","don't have to","can't","shouldn't"],1,"Don't have to = het hoeft niet."),
+M("I ___ finish the report last night, so I stayed up late.",["must","have to","had to","would have to"],2,"Verleden tijd van have to: had to."),
+M("Students ___ use phones during the test.",["aren't allowed to","don't allowed to","aren't allow to","not allowed to"],0,"Be allowed to: aren't allowed to."),
+M("She ___ solve the puzzle, although it was very difficult.",["could","was able to","can","is able to"],1,"Eén specifiek succes in het verleden: was able to."),
+M("I took a taxi, but it wasn't necessary: I ___ a taxi.",["needn't take","needn't have taken","didn't need to took","mustn't have taken"],1,"Needn't have + pp: niet nodig, maar toch gedaan."),
+F("Tomorrow I ___ (have to) get up at 5.",[["will have to","am going to have to"]],"Toekomst van have to: will have to."),
+F("___ you ___ to swim when you were five?",[["were"],["able"]],"Verleden van be able to: were you able to."),
+F("She ___ (not / be allowed) to stay out late when she was 14.",[["wasn't allowed","was not allowed"]],"Verleden van be allowed to."),
+F("You ___ (not / have) to pay; it's free.",[["don't have to","do not have to"]],"Het is niet nodig."),
+F("I haven't ___ (be able) to reach him all day.",[["been able"]],"Present Perfect van be able to: have been able to."),
+F("Passengers ___ (not / allow) to take liquids through security.",[["are not allowed","aren't allowed"]],"Passief-achtige vorm: be allowed to."),
+F("We ___ (have to) wear uniforms when I was at school.",[["had to"]],"Verleden van have to."),
+F("You ___ (need / not) bring anything. Everything's provided.",[["needn't","don't need to","do not need to","need not"]],"Niet nodig: needn't of don't need to.")
+]},
+
+{id:"sa2",file:"File 4",title:"Semi-auxiliaries: supposed to, ought to, had better, would rather, about to, bound to",desc:"Advies, verwachting, voorkeur, op het punt staan, zekerheid.",
+theory:[
+"<b>be supposed to</b>: het hoort / verwacht; <i>was supposed to</i>: het was de bedoeling, maar het gebeurde niet.",
+"<b>ought to</b> (= should): advies; verleden: <i>ought to have + pp</i>. <b>had better (not) + infinitief</b>: sterk advies of waarschuwing.",
+"<b>would rather + infinitief</b>: voorkeur (would rather ... than ...).",
+"<b>be about to</b> + infinitief: op het punt staan. <b>be bound to</b>: zeker, onvermijdelijk."],
+qs:[
+M("You look terrible. You ___ see a doctor.",["ought to","ought","had better to","are supposed see"],0,"Advies: ought to + infinitief."),
+M("You ___ hurry, or you'll miss the train.",["would rather","had better","ought to to","are about"],1,"Sterk advies met een mogelijk gevolg: had better + infinitief."),
+M("I'd rather ___ at home tonight.",["to stay","staying","stay","stayed"],2,"Would rather + infinitief zonder to."),
+M("The film is ___ to be excellent.",["supposed","suppose","supposing","supposes"],0,"Be supposed to: men zegt dat het zo is."),
+M("Quick! The concert is ___ to start.",["about","at","on","over"],0,"Be about to: op het punt staan."),
+M("He studied really hard, so he ___ to pass.",["is bound","has bound","is binding","bound"],0,"Be bound to: zo goed als zeker."),
+M("I ___ call my mum yesterday, but I forgot.",["was supposed to","am supposed to","supposed to","should to"],0,"Was supposed to: het was de bedoeling, maar het gebeurde niet."),
+M("Which sentence is correct?",["You had better to leave.","You'd better not be late.","You better to not be late.","You had better not to be late."],1,"Had better (not) + infinitief zonder to."),
+F("I'd rather ___ (walk) than take the bus.",[["walk"]],"Would rather + infinitief."),
+F("You ought ___ (tell) him the truth.",[["to tell"]],"Ought to + infinitief."),
+F("We were ___ to leave when the phone rang.",[["about"]],"Be about to."),
+F("You ___ so much sugar. (had better / not / eat)",[["had better not eat","'d better not eat"]],"Had better not + infinitief."),
+F("She was ___ to be here at 8, but she is still not here.",[["supposed"]],"Was supposed to: afspraak die niet nagekomen werd."),
+F("He ___ to have said that. (ought / not)",[["ought not","oughtn't"]],"Ought not to have + pp: dat had hij niet moeten zeggen."),
+F("Would you rather ___ (go) to the cinema or stay at home?",[["go"]],"Would you rather + infinitief."),
+F("The sky is red tonight. It's ___ to be a nice day tomorrow.",[["bound"]],"Be bound to: bijna zeker.")
+]},
+
+/* ---------- MIX ---------- */
+{id:"mix",file:"Mix",title:"Gemengde tijden (alle thema's)",desc:"Kies de juiste tijd of vorm: examenvoorbereiding in het klein.",
+theory:[
+"Bepaal eerst: gaat het over nu, het verleden of de toekomst? Zoek daarna de signaalwoorden (since, ago, by the time, while, yet ...).",
+"Eerder verleden = Past Perfect. Bezig/onderbroken = Continuous. Resultaat of aantal = Simple.",
+"Na when, as soon as, before, by the time, if staat geen will.",
+"Let op stative verbs (know, like, want, own): geen continuous."],
+qs:[
+M("Which sentence is correct?",["I am knowing the answer.","I know the answer.","I have known the answer yesterday.","I knew the answer tomorrow."],1,"Know is stative: Present Simple."),
+M("Which sentence is correct?",["By the time we arrived, the show already started.","By the time we arrived, the show had already started.","By the time we arrived, the show has already started.","By the time we arrived, the show was already start."],1,"Eerder verleden: Past Perfect."),
+M("Which sentence is correct?",["I will call you when I will get home.","I call you when I get home.","I'll call you when I get home.","I'll call you when I'll get home."],2,"Na when: Present Simple, hoofdzin met will."),
+M("Which sentence is correct?",["She is living here since 2010.","She lives here since 2010.","She has been living here since 2010.","She lived here since 2010."],2,"Since + situatie die nog duurt: Present Perfect (Continuous)."),
+M("Which sentence is correct?",["He used to playing football.","He use to play football.","He used to play football.","He was used to play football."],2,"Used to + infinitief."),
+M("While I ___ in the kitchen, the lights went out.",["was cooking","cooked","have cooked","cook"],0,"While + Past Continuous."),
+M("Next July, I ___ here for exactly ten years.",["work","will work","will have worked","am working"],2,"Tegen dan: Future Perfect."),
+F("Yesterday, while I ___ (cycle) to school, I ___ (see) an accident.",[["was cycling"],["saw"]],"Lange handeling (while) en korte handeling."),
+F("I ___ (live) in Leuven since I started university.",[["have lived","have been living"]],"Since + situatie die nog duurt."),
+F("By the time she ___ (get) home, her parents ___ (go) to bed.",[["got"],["had gone"]],"Past Simple, en daarvoor het Past Perfect."),
+F("Tomorrow at 8 I ___ (meet) my teacher; we've arranged it.",[["am meeting"]],"Vaste afspraak: Present Continuous."),
+F("She ___ (be) to Spain twice, but she ___ (never / see) Madrid.",[["has been"],["has never seen"]],"Ervaring zonder tijdstip: Present Perfect."),
+F("I ___ (be) afraid of the dark when I was a child.",[["used to be","was"]],"Toestand in het verleden: used to be of Past Simple."),
+F("I think it ___ (be) sunny tomorrow.",[["will be"]],"Voorspelling met I think: will."),
+F("You ___ (not / have) to come, but you ___ (had better / bring) a jacket.",[["don't have to","do not have to"],["had better bring","'d better bring"]],"Niet nodig, maar wel sterk advies.")
+]}
+];
+
+/* ================= UTILITIES ================= */
+var STORE_KEY="engels6do_unit1_v1";
+function emptyState(){return {topics:{},history:[],wrong:{},totals:{asked:0,correct:0}};}
+var S=emptyState();
+function load(){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(raw){var o=JSON.parse(raw);S=Object.assign(emptyState(),o);}
+  }catch(e){S=emptyState();}
+}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));}catch(e){}}
+
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").trim();
+  s=s.replace(/won't/g,"will not").replace(/can't/g,"cannot").replace(/shan't/g,"shall not");
+  s=s.replace(/n't/g," not").replace(/'ll/g," will").replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have");
+  s=s.replace(/'d (rather|like)/g," would $1").replace(/'d\b/g," had");
+  s=s.replace(/'s (been|gone|just|already|never|ever|yet|done|lost)\b/g," has $1");
+  s=s.replace(/'s (going|about|supposed|bound|likely|able|allowed|being|not)\b/g," is $1");
+  s=s.replace(/'s (\w+(ed|en|wn))\b/g," has $1");
+  s=s.replace(/[.!?,;]+$/,"").replace(/\s+/g," ").trim();
+  return s;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function pct(c,t){return t?Math.round(c*100/t):0;}
+function medal(p){return p>=90?["Goud","b-gold"]:p>=75?["Zilver","b-silver"]:p>=60?["Brons","b-bronze"]:["Nog niet","b-none"];}
+function byId(id){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i].id===id)return TOPICS[i];return null;}
+function allItems(){
+  var out=[];
+  TOPICS.forEach(function(t){t.qs.forEach(function(q,i){out.push({q:q,qid:t.id+"-"+i,tid:t.id,tt:t.title});});});
+  return out;
+}
+function correctText(q){
+  if(q.t==="mc")return q.o[q.a];
+  return q.a.map(function(g){return g.length>1?g[0]+" (ook: "+g.slice(1).join(", ")+")":g[0];}).join("  |  ");
+}
+
+/* ================= SESSION ================= */
+var sess=null;
+var app=document.getElementById("app");
+
+function makeItem(it){
+  var o={q:it.q,qid:it.qid,tid:it.tid,tt:it.tt};
+  if(it.q.t==="mc"){
+    var idx=shuffle(it.q.o.map(function(_,i){return i;}));
+    o.order=idx; // order[displayPos]=originalIndex
+  }
+  return o;
+}
+function startSession(items,label,topicId,exam){
+  sess={label:label,topicId:topicId,exam:!!exam,items:items.map(makeItem),i:0,res:[],checked:false,sel:null};
+  renderQuiz();
+}
+function startTopic(id){
+  var t=byId(id);
+  var exam=!!(document.getElementById("exam")&&document.getElementById("exam").checked);
+  var items=shuffle(t.qs.map(function(q,i){return {q:q,qid:t.id+"-"+i,tid:t.id,tt:t.title};}));
+  startSession(items,t.title,id,exam);
+}
+function startMixed(){
+  var exam=!!(document.getElementById("exam")&&document.getElementById("exam").checked);
+  var items=shuffle(allItems()).slice(0,30);
+  startSession(items,"Gemengde toets (30 vragen)","__mixed",exam);
+}
+function startWrong(){
+  var ids=Object.keys(S.wrong);
+  var map={};allItems().forEach(function(x){map[x.qid]=x;});
+  var items=shuffle(ids.map(function(i){return map[i];}).filter(Boolean)).slice(0,20);
+  if(!items.length){return;}
+  startSession(items,"Mijn fouten oefenen","__wrong",false);
+}
+
+/* ================= RENDER: HOME ================= */
+function renderHome(){
+  sess=null;
+  var hist=S.history;
+  var last10=hist.slice(-10);
+  var avg=last10.length?Math.round(last10.reduce(function(a,h){return a+h.pct;},0)/last10.length):null;
+  var acc=pct(S.totals.correct,S.totals.asked);
+  var wrongN=Object.keys(S.wrong).length;
+  var totalQ=allItems().length;
+  var done=0;TOPICS.forEach(function(t){if(S.topics[t.id]&&S.topics[t.id].best>=75)done++;});
+
+  var h=fcNav("ex")+'<div class="topline"><div><h1>Engels 6 DO: Grammar Unit 1</h1><p class="sub">Tenses, used to, the future, future perfect en semi-auxiliaries. '+totalQ+' oefeningen.</p></div></div>';
+  h+='<div class="stats">'
+    +'<div class="stat"><b>'+hist.length+'</b><span>Oefenrondes</span></div>'
+    +'<div class="stat"><b>'+(avg===null?"-":avg+"%")+'</b><span>Gemiddelde laatste 10</span></div>'
+    +'<div class="stat"><b>'+(S.totals.asked?acc+"%":"-")+'</b><span>Juist overall ('+S.totals.asked+' vragen)</span></div>'
+    +'<div class="stat"><b>'+done+'/'+TOPICS.length+'</b><span>Thema\'s &ge; 75%</span></div>'
+    +'</div>';
+  h+='<div class="card" style="margin-top:12px"><div class="meta"><span>Totale voortgang</span><span>'+Math.round(done*100/TOPICS.length)+'%</span></div><div class="bar ok" style="margin-top:6px"><i style="width:'+Math.round(done*100/TOPICS.length)+'%"></i></div>'
+    +'<div class="row" style="margin-top:14px">'
+    +'<button class="primary" onclick="startMixed()">Gemengde toets (30 vragen)</button>'
+    +'<button onclick="startWrong()" '+(wrongN?'':'disabled')+'>Mijn fouten oefenen ('+wrongN+')</button>'
+    +'<label class="toggle"><input type="checkbox" id="exam"> Examenmodus: feedback pas op het einde</label>'
+    +'</div></div>';
+
+  var files=["File 1","File 2","File 3","File 4","Mix"];
+  var names={"File 1":"File 1: My way of life","File 2":"File 2: Roam sweet roam","File 3":"File 3: Push it to the limit","File 4":"File 4: Troubled times","Mix":"Gemengd"};
+  files.forEach(function(f){
+    h+='<h2>'+names[f]+'</h2><div class="grid">';
+    TOPICS.filter(function(t){return t.file===f;}).forEach(function(t){
+      var st=S.topics[t.id]||null;
+      var m=medal(st?st.best:-1);
+      h+='<div class="topic" onclick="openTopic(\''+t.id+'\')">'
+        +'<div class="meta"><span class="badge '+m[1]+'">'+(st?m[0]:"Nieuw")+'</span><span>'+t.qs.length+' vragen</span></div>'
+        +'<h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p>'
+        +'<div class="bar"><i style="width:'+(st?st.best:0)+'%"></i></div>'
+        +'<div class="meta"><span>Beste: '+(st?st.best+"%":"-")+'</span><span>Laatste: '+(st?st.last+"%":"-")+' &middot; '+(st?st.attempts:0)+'x</span></div>'
+        +'</div>';
+    });
+    h+='</div>';
+  });
+
+  var mx=S.topics["__mixed"];
+  if(mx){h+='<p class="hint">Gemengde toets: beste '+mx.best+'%, laatste '+mx.last+'%, '+mx.attempts+' keer gemaakt.</p>';}
+
+  if(hist.length){
+    h+='<h2>Laatste rondes</h2><div class="card"><table class="hist"><tr><th>Datum</th><th>Onderdeel</th><th>Score</th></tr>';
+    hist.slice(-8).reverse().forEach(function(x){
+      h+='<tr><td>'+esc(x.date)+'</td><td>'+esc(x.label)+'</td><td><b>'+x.correct+'/'+x.total+'</b> ('+x.pct+'%)</td></tr>';
+    });
+    h+='</table></div>';
+  }
+  h+='<div class="row" style="margin-top:20px"><button class="danger" onclick="resetAll()">Alle scores wissen</button></div>';
+  h+='<footer>Je scores worden bewaard in deze browser (localStorage). Open het bestand telkens in dezelfde browser om je voortgang te zien.</footer>';
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function resetAll(){
+  if(confirm("Weet je zeker dat je al je scores en fouten wilt wissen?")){S=emptyState();save();renderHome();}
+}
+
+/* ================= RENDER: TOPIC INTRO ================= */
+function openTopic(id){
+  var t=byId(id);var st=S.topics[id];
+  var h='<div class="row" style="margin-bottom:12px"><button onclick="renderHome()">&larr; Terug</button></div>';
+  h+='<h1>'+esc(t.title)+'</h1><p class="sub">'+esc(t.file)+' &middot; '+t.qs.length+' vragen'+(st?' &middot; beste score '+st.best+'%':'')+'</p>';
+  h+='<div class="card theory"><b>Kort herhalen</b><ul>'+t.theory.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul></div>';
+  h+='<div class="card"><label class="toggle"><input type="checkbox" id="exam"> Examenmodus: feedback pas op het einde</label>'
+    +'<div class="row" style="margin-top:12px"><button class="primary" onclick="startTopic(\''+id+'\')">Start oefening</button></div></div>';
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+/* ================= RENDER: QUIZ ================= */
+function renderQuiz(){
+  var it=sess.items[sess.i];var q=it.q;
+  var n=sess.items.length;
+  var correctSoFar=sess.res.filter(function(r){return r.ok;}).length;
+  var h='<div class="topline"><button onclick="quit()">&larr; Stoppen</button><span class="pill">'+esc(sess.label)+'</span><span class="pill" id="score">Juist: '+correctSoFar+'/'+sess.res.length+'</span></div>';
+  h+='<div class="meta"><span>Vraag '+(sess.i+1)+' van '+n+'</span><span>'+esc(it.tt)+'</span></div>';
+  h+='<div class="bar" style="margin:6px 0 14px"><i style="width:'+(sess.i*100/n)+'%"></i></div>';
+  h+='<div class="card q">';
+  if(q.t==="mc"){
+    h+='<div class="qtext">'+esc(q.q).replace("___","<b>&nbsp;_____&nbsp;</b>")+'</div><div class="opts">';
+    it.order.forEach(function(orig,pos){
+      h+='<button class="opt" id="opt'+pos+'" onclick="selectOpt('+pos+')"><span class="k">'+"ABCD"[pos]+'</span><span>'+esc(q.o[orig])+'</span></button>';
+    });
+    h+='</div>';
+  }else{
+    var parts=q.q.split("___");
+    var html=esc(parts[0]);
+    for(var g=0;g<parts.length-1;g++){
+      html+='<input type="text" id="g'+g+'" autocomplete="off" autocapitalize="off" spellcheck="false">'+esc(parts[g+1]);
+    }
+    h+='<div class="qtext">'+html+'</div><div class="hint">Vul de juiste vorm in. Samentrekkingen (don\'t, I\'ll) mogen.</div>';
+  }
+  h+='<div id="fb"></div>';
+  h+='<div class="row" style="margin-top:16px"><button class="primary" id="go" onclick="onGo()">Controleer</button></div>';
+  h+='</div>';
+  app.innerHTML=h;
+  sess.checked=false;sess.sel=null;
+  if(q.t==="fill"){var f=document.getElementById("g0");if(f)f.focus();}
+  else{document.getElementById("go").disabled=true;}
+}
+function selectOpt(pos){
+  if(sess.checked)return;
+  sess.sel=pos;
+  var it=sess.items[sess.i];
+  it.order.forEach(function(_,p){document.getElementById("opt"+p).classList.toggle("sel",p===pos);});
+  document.getElementById("go").disabled=false;
+}
+function onGo(){
+  if(sess.checked){next();return;}
+  var it=sess.items[sess.i];var q=it.q;var ok=false,given="";
+  if(q.t==="mc"){
+    if(sess.sel===null)return;
+    var origIdx=it.order[sess.sel];
+    ok=(origIdx===q.a);given=q.o[origIdx];
+    it.order.forEach(function(orig,pos){
+      var el=document.getElementById("opt"+pos);
+      el.classList.remove("sel");
+      if(!sess.exam){
+        if(orig===q.a)el.classList.add("ok");
+        else if(pos===sess.sel)el.classList.add("bad");
+      }
+      el.disabled=true;
+    });
+  }else{
+    var vals=[];ok=true;
+    q.a.forEach(function(acc,g){
+      var inp=document.getElementById("g"+g);var v=inp.value;vals.push(v);
+      var good=acc.some(function(a){return norm(a)===norm(v);});
+      if(!good)ok=false;
+      if(!sess.exam){inp.classList.add(good?"ok":"bad");}
+      inp.readOnly=true;
+    });
+    given=vals.join(" | ");
+  }
+  sess.checked=true;
+  sess.res.push({qid:it.qid,tid:it.tid,tt:it.tt,ok:ok,given:given,q:q});
+  S.totals.asked++;if(ok)S.totals.correct++;
+  if(ok)delete S.wrong[it.qid];else S.wrong[it.qid]=true;
+  save();
+  var last=sess.i===sess.items.length-1;
+  if(sess.exam){next();return;}
+  document.getElementById("score").textContent="Juist: "+sess.res.filter(function(r){return r.ok;}).length+"/"+sess.res.length;
+  var fb=document.getElementById("fb");
+  fb.innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b class="t">'+(ok?"Juist!":"Niet juist.")+'</b>'
+    +(ok?"":'<div>Juist antwoord: <b>'+esc(correctText(q))+'</b></div>')
+    +'<div style="margin-top:4px">'+esc(q.e)+'</div></div>';
+  var go=document.getElementById("go");go.textContent=last?"Bekijk resultaat":"Volgende";go.disabled=false;go.focus();
+}
+function next(){
+  if(sess.i>=sess.items.length-1){finish();return;}
+  sess.i++;renderQuiz();
+}
+function quit(){
+  if(sess.res.length>0&&!confirm("Stoppen? Deze ronde wordt dan niet opgeslagen in je scoreoverzicht (je fouten blijven wel bewaard)."))return;
+  renderHome();
+}
+
+/* ================= RENDER: RESULTS ================= */
+function finish(){
+  var total=sess.res.length;
+  var correct=sess.res.filter(function(r){return r.ok;}).length;
+  var p=pct(correct,total);
+  var d=new Date();
+  var date=d.toLocaleDateString("nl-BE",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("nl-BE",{hour:"2-digit",minute:"2-digit"});
+  S.history.push({date:date,label:sess.label,correct:correct,total:total,pct:p});
+  if(S.history.length>200)S.history=S.history.slice(-200);
+  var key=sess.topicId;
+  if(key&&key!=="__wrong"){
+    var st=S.topics[key]||{best:0,last:0,attempts:0};
+    st.last=p;st.best=Math.max(st.best,p);st.attempts++;
+    S.topics[key]=st;
+  }
+  save();
+  var m=medal(p);
+  var msg=p>=90?"Uitstekend, dit zit er helemaal in.":p>=75?"Goed gedaan. Bekijk nog even de fouten.":p>=60?"Voldoende, maar herhaal de theorie en probeer opnieuw.":"Lees de theorie nog eens door en probeer het opnieuw.";
+  var h='<div class="card" style="text-align:center"><div class="meta" style="justify-content:center"><span class="badge '+m[1]+'">'+m[0]+'</span></div>'
+    +'<div class="big">'+correct+' / '+total+'</div><div style="font-size:1.3rem;font-weight:700">'+p+'%</div><p class="sub">'+msg+'</p>'
+    +'<div class="row" style="justify-content:center">'
+    +'<button class="primary" onclick="retry()">Opnieuw</button>'
+    +'<button onclick="retryWrong()" '+(correct===total?'disabled':'')+'>Alleen fouten herhalen</button>'
+    +'<button onclick="renderHome()">Overzicht</button></div></div>';
+  h+='<h2>Overzicht van je antwoorden</h2><div class="card">';
+  sess.res.forEach(function(r,i){
+    var qt=r.q.q.replace("___","_____");
+    h+='<div class="rev"><span class="st '+(r.ok?"ok":"bad")+'">'+(r.ok?"Juist":"Fout")+'</span> <small>#'+(i+1)+' &middot; '+esc(r.tt)+'</small>'
+      +'<div>'+esc(qt)+'</div>'
+      +(r.ok?'':'<div><small>Jouw antwoord:</small> '+esc(r.given||"(leeg)")+'</div>')
+      +'<div><small>Juist:</small> <b>'+esc(correctText(r.q))+'</b></div>'
+      +(r.ok?'':'<div><small>'+esc(r.q.e)+'</small></div>')+'</div>';
+  });
+  h+='</div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  lastSess=sess;
+}
+var lastSess=null;
+function retry(){
+  var s=lastSess;
+  var map={};allItems().forEach(function(x){map[x.qid]=x;});
+  var items=shuffle(s.res.map(function(r){return map[r.qid];}));
+  startSession(items,s.label,s.topicId,s.exam);
+}
+function retryWrong(){
+  var s=lastSess;
+  var map={};allItems().forEach(function(x){map[x.qid]=x;});
+  var items=shuffle(s.res.filter(function(r){return !r.ok;}).map(function(r){return map[r.qid];}));
+  if(!items.length)return;
+  startSession(items,"Fouten herhalen: "+s.label,"__wrong",false);
+}
+
+
+/* ================= FLASHCARDS ================= */
+var FC_RAW = {
 "File 1 · My way of life": `a tenant | een huurder |  | N
 outrageous | schandalig |  | A
 to subdivide | onderverdelen |  | V
@@ -247,285 +775,240 @@ authorities | autoriteiten, overheidsinstanties |  | N
 to commemorate | herdenken |  | V`
 };
 
-const RAW_NL = {
-"Woorden 1–20": `sociolinguïst | Onderzoeker die bestudeert hoe taal en samenleving elkaar beïnvloeden. |  | W
-inclusie | Iedereen hoort erbij en mag meedoen. |  | W
-exclusie | Uitsluiting: iemand hoort er niet bij. |  | W
-vicieuze cirkel | Een probleem dat zichzelf blijft versterken, zonder uitweg. |  | W
-peerreviewed | Door andere vakexperts gecontroleerd vóór publicatie. |  | W
-gerenommeerd | Bekend en zeer gerespecteerd. |  | W
-baat hebben bij | Voordeel hebben van iets. |  | W
-zonder weerga | Uniek; niets of niemand haalt het niveau. |  | W
-integraal | Volledig, in zijn geheel. |  | W
-funderend | Vormt de basis (het fundament) van iets. |  | W
-condition humaine | De menselijke conditie: het mens-zijn met zijn twijfels, lijden en sterfelijkheid. |  | W
-disproportioneel | Onevenredig; buiten verhouding. |  | W
-schone letteren | Literatuur als kunst (verhalen, gedichten, toneel). |  | W
-artificiële intelligentie | Computers die dingen doen waar normaal menselijk denken voor nodig is (AI). |  | W
-genereren | Voortbrengen, creëren. |  | W
-erfgoed | Wat we uit het verleden hebben overgehouden (gebouwen, tradities, verhalen). |  | W
-improviseren | Ter plekke iets bedenken, zonder voorbereiding. |  | W
-mnemotechnisch middel | Geheugensteun: een trucje om iets te onthouden. |  | W
-minstreel | Middeleeuwse rondtrekkende zanger/verteller. |  | W
-patrimonium | Erfelijk bezit; erfgoed. |  | W`,
-"Woorden 21–40": `selecteren | Uitkiezen. |  | W
-de lofzang aanheffen | Iemand of iets uitbundig prijzen. |  | W
-epische concentratie | Het verhaal draait om één hoofdgebeurtenis of hoofdfiguur, zonder uitweidingen. |  | W
-omgangsvormen | Manieren: hoe je je beleefd gedraagt tegenover anderen. |  | W
-queeste | Zoektocht, vaak van een ridder naar iets belangrijks. |  | W
-loyaliteit | Trouw aan iemand of iets. |  | W
-clerus | Geestelijkheid: de priesters en kerkelijke leiders. |  | W
-iets aan de kaak stellen | Een misstand openlijk bekritiseren. |  | W
-iemand in zijn hemd zetten | Iemand publiekelijk belachelijk maken of te schande zetten. |  | W
-didactisch | Leerzaam; bedoeld om iets bij te brengen. |  | W
-analfabeet | Iemand die niet kan lezen of schrijven. |  | W
-triviale literatuur | Lichte, populaire lectuur zonder grote literaire waarde. |  | W
-klucht | Grappig toneelstuk met overdreven, platte humor. |  | W
-argeloos | Zonder kwade bedoelingen; niet achterdochtig. |  | W
-souplesse | Soepelheid; gemak waarmee iets gaat. |  | W
-grut | Kleine kinderen (Vlaams). |  | W
-idioom | Vaste uitdrukking of de eigen taal van een groep. |  | W
-cohort | Groep mensen met iets gemeenschappelijks (bv. zelfde leeftijd of jaar). |  | W
-stuurs | Nors en onvriendelijk. |  | W
-sujet | Persoon, meestal minachtend bedoeld (bv. 'een raar sujet'). |  | W`,
-"Woorden 41–60": `balkanoïde | Lijkt op iemand van de Balkan (ruw, donker type). (?) Niet in woordenboeken gevonden: check je tekst. |  | W
-schermutseling | Kort en klein gevecht. |  | W
-speakeasy | Geheime, illegale bar tijdens de drooglegging in de VS (jaren 1920). |  | W
-bilateraal | Tussen twee partijen. |  | W
-haveloos | In versleten, armoedige kleren. |  | W
-ruifel | Schop met lange steel (ook: rek waar vee hooi uit eet). |  | W
-snijpeerd | Onbekend woord; waarschijnlijk een mager, afgeleefd paard. (?) Check je tekst. |  | W
-ledig | Leeg, of zonder bezigheid. |  | W
-baldadig | Wild, ruw en ondeugend. |  | W
-bohemien | Kunstzinnig iemand met een vrije, onconventionele levensstijl. |  | W
-belhamel | Brutale kwajongen die anderen meesleept (leider van de bende). |  | W
-cynisch | Spottend en ongelovig over goede bedoelingen. |  | W
-gehaaid | Slim, slinks en ervaren; laat zich niet beetnemen. |  | W
-scrupules | Gewetensbezwaren; twijfel of iets wel moreel kan. |  | W
-suggestief | Iets laten raden of aanvoelen, zonder het rechtuit te zeggen. |  | W
-novelle | Middellang verhaal dat draait om één opvallende gebeurtenis. |  | W
-alter ego | Je 'tweede ik': een andere kant van jezelf of iemand die jou vertegenwoordigt. |  | W
-rectificeren | Rechtzetten; een fout verbeteren. |  | W
-axioma | Grondstelling die als waar wordt aangenomen, zonder bewijs. |  | W
-kruiperig | Overdreven onderdanig en slijmerig. |  | W`,
-"Woorden 61–80": `schenkbank | Toonbank waar drank wordt geschonken. |  | W
-gedomicilieerd | Officieel gevestigd of ingeschreven op een adres. |  | W
-dorst lessen | Iets drinken tegen je dorst. |  | W
-samenvatting | Korte weergave van de hoofdzaken. |  | W
-synthese | Samenvoeging van losse delen tot één geheel. |  | W
-grandeur | Praal en grootsheid; statige uitstraling. |  | W
-realistisch | Zoals het echt is; werkelijkheidsgetrouw. |  | W
-tableau | Beeld of tafereel (schilderij of 'stilstaande scène'). |  | W
-benjamin | Jongste van een groep of gezin. |  | W
-nieuwe garde | Nieuwe generatie of groep die het overneemt. |  | W
-Angelsaksisch | Van de Engelstalige wereld (Engeland, VS, ...). |  | W
-shortlist | Korte lijst met de beste kandidaten die overblijven. |  | W
-visioen | Droombeeld of verschijning; voorstelling van de toekomst. |  | W
-manipulatie | Iemand sturen of beïnvloeden zonder dat hij het doorheeft. |  | W
-dandy | Overdreven verzorgde, elegante man die opvalt door zijn stijl. |  | W
-MDMA | Drug, ook xtc of ecstasy genoemd. |  | W
-Messias | Verlosser, redder (in de Bijbel de beloofde redder). |  | W
-psychose | Ernstige geestesstoornis waarbij je de werkelijkheid niet meer goed ziet (wanen, hallucinaties). |  | W
-manie | Overdreven opgewonden, hyperactieve toestand; of dwangmatige obsessie. |  | W
-repatriëren | Terugsturen of terugbrengen naar het thuisland. |  | W`
-};
-
-const CODES = { N:"Nouns", V:"Verbs", A:"Adjectives", E:"Expressions", O:"Other", W:"Woord" };
-const CARDS = [];
-function addCards(R, subj) {
-  for (const [sec, text] of Object.entries(R)) {
-    text.split("\n").forEach(l => {
-      const p = l.split(" | ");
-      CARDS.push({ fr:p[0].trim(), nl:(p[1]||"").trim(), ex:"", sec, subj, cat: CODES[(p[3]||"").trim()] || "Other" });
+var FC_CODES={N:"Nouns",V:"Verbs",A:"Adjectives",E:"Expressions",O:"Other",W:"Woord"};
+var FC_CARDS=[];
+(function(){
+  function add(R,subj){
+    Object.keys(R).forEach(function(sec){
+      R[sec].split("\n").forEach(function(l){
+        var p=l.split(" | ");
+        FC_CARDS.push({fr:p[0].trim(),nl:(p[1]||"").trim(),ex:"",sec:sec,subj:subj,cat:FC_CODES[(p[3]||"").trim()]||"Other"});
+      });
     });
   }
-}
-addCards(RAW, "en"); addCards(RAW_NL, "nl");
-const SUBJ = { en:{ secs:Object.keys(RAW), a:"Engels → NL", b:"NL → Engels" }, nl:{ secs:Object.keys(RAW_NL), a:"Woord → betekenis", b:"Betekenis → woord" } };
-const SECS = [...SUBJ.en.secs, ...SUBJ.nl.secs];
-const CATLIST = ["Nouns","Verbs","Adjectives","Expressions","Other","Woord"].filter(c => CARDS.some(x => x.cat === c));
-const CATNAME = { Nouns:"Zelfstandige naamwoorden", Verbs:"Werkwoorden", Adjectives:"Bijvoeglijke naamwoorden", Expressions:"Uitdrukkingen", Other:"Andere", Woord:"Woorden" };
+  add(FC_RAW,"en");
+})();
+var FC_SUBJ={en:{secs:Object.keys(FC_RAW),a:"Engels → NL",b:"NL → Engels"}};
+var FC_SECS=FC_SUBJ.en.secs.slice();
+var FC_CATLIST=["Nouns","Verbs","Adjectives","Expressions","Other","Woord"].filter(function(c){return FC_CARDS.some(function(x){return x.cat===c;});});
+var FC_CATNAME={Nouns:"Zelfstandige naamwoorden",Verbs:"Werkwoorden",Adjectives:"Bijvoeglijke naamwoorden",Expressions:"Uitdrukkingen",Other:"Andere",Woord:"Woorden"};
 
-const $ = id => document.getElementById(id);
-const key = c => c.sec + "|" + c.fr + "|" + c.nl + "|" + c.ex.slice(0, 30);
+var fcHard=new Set();
+try{fcHard=new Set(JSON.parse(localStorage.getItem("hardCardsEN")||"[]"));}catch(e){}
+function fcSaveHard(){try{localStorage.setItem("hardCardsEN",JSON.stringify(Array.from(fcHard)));}catch(e){}}
+function fcDef(){return {subj:"en",secs:FC_SECS.slice(),cats:FC_CATLIST.slice(),show:"all",order:"fixed",dir:"fr",q:""};}
+var fcSt=fcDef();
+try{var fcStored=JSON.parse(localStorage.getItem("fcSettings2")||"null");if(fcStored)fcSt=Object.assign(fcDef(),fcStored);}catch(e){}
+fcSt.subj="en";fcSt.secs=fcSt.secs.filter(function(s){return FC_SECS.indexOf(s)>=0;});if(!fcSt.secs.length)fcSt.secs=FC_SECS.slice();
+function fcSaveSt(){try{localStorage.setItem("fcSettings2",JSON.stringify(fcSt));}catch(e){}}
+var fcDeck=[],fcI=0;
 
-/* moeilijke kaarten + instellingen (alleen in deze browser) */
-let hard = new Set();
-try { hard = new Set(JSON.parse(localStorage.getItem("hardCardsEN") || "[]")); } catch (e) {}
-function saveHard() { try { localStorage.setItem("hardCardsEN", JSON.stringify([...hard])); } catch (e) {} }
-
-const DEF = () => ({ subj:"en", secs:[...SECS], cats:[...CATLIST], show:"all", order:"fixed", dir:"fr", q:"" });
-let st = DEF();
-try { const s = JSON.parse(localStorage.getItem("fcSettings2") || "null"); if (s) st = Object.assign(DEF(), s); } catch (e) {}
-function saveSt() { try { localStorage.setItem("fcSettings2", JSON.stringify(st)); } catch (e) {} }
-
-let deck = [], i = 0;
-const card = $("card");
-
-function matches(c) {
-  if (c.subj !== st.subj || !st.secs.includes(c.sec) || !st.cats.includes(c.cat)) return false;
-  const h = hard.has(key(c));
-  if (st.show === "hard" && !h) return false;
-  if (st.show === "easy" && h) return false;
-  const q = st.q.trim().toLowerCase();
-  if (q && !(c.fr + " " + c.nl).toLowerCase().includes(q)) return false;
+function fcKey(c){return c.sec+"|"+c.fr+"|"+c.nl+"|"+c.ex.slice(0,30);}
+function fcMatches(c){
+  if(c.subj!==fcSt.subj||fcSt.secs.indexOf(c.sec)<0||fcSt.cats.indexOf(c.cat)<0)return false;
+  var h=fcHard.has(fcKey(c));
+  if(fcSt.show==="hard"&&!h)return false;
+  if(fcSt.show==="easy"&&h)return false;
+  var q=fcSt.q.trim().toLowerCase();
+  if(q&&(c.fr+" "+c.nl).toLowerCase().indexOf(q)<0)return false;
   return true;
 }
-function hardCount() { return CARDS.filter(c => c.subj === st.subj && hard.has(key(c))).length; }
-function shuffleArr(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+function fcHardCount(){return FC_CARDS.filter(function(c){return c.subj===fcSt.subj&&fcHard.has(fcKey(c));}).length;}
+function fcToggleArr(arr,v,on){var p=arr.indexOf(v);if(on&&p<0)arr.push(v);if(!on&&p>=0)arr.splice(p,1);}
+function fcEl(id){return document.getElementById(id);}
 
-function rebuild(keepCard) {
-  const cur = keepCard && deck[i];
-  deck = CARDS.filter(matches);
-  if (st.order === "shuffle") shuffleArr(deck);
-  i = 0;
-  if (cur) { const f = deck.indexOf(cur); if (f >= 0) i = f; }
-  saveSt();
-  renderSide();
-  show();
+function fcNav(active){
+  return '<div class="nav"><button class="'+(active==="ex"?"on":"")+'" onclick="renderHome()">Oefeningen</button>'
+    +'<button class="'+(active==="fc"?"on":"")+'" onclick="fcOpen()">Flashcards ('+FC_CARDS.length+')</button></div>';
 }
 
-function renderSide() {
-  $("secs").innerHTML = "";
-  SUBJ[st.subj].secs.forEach(s => {
-    const total = CARDS.filter(c => c.sec === s).length;
-    $("secs").appendChild(opt(s, total, st.secs.includes(s), on => { toggle(st.secs, s, on); rebuild(); }));
-  });
-  $("cats").innerHTML = "";
-  const subjCats = CATLIST.filter(k => CARDS.some(c => c.subj === st.subj && c.cat === k));
-  const showCats = subjCats.length > 1;
-  $("cats").style.display = showCats ? "" : "none";
-  $("catAll").parentElement.style.display = showCats ? "" : "none";
-  $("catAll").parentElement.previousElementSibling.style.display = showCats ? "" : "none";
-  subjCats.forEach(k => {
-    if (!showCats) return;
-    const total = CARDS.filter(c => c.subj === st.subj && c.cat === k && st.secs.includes(c.sec)).length;
-    $("cats").appendChild(opt(CATNAME[k], total, st.cats.includes(k), on => { toggle(st.cats, k, on); rebuild(); }));
-  });
-  setSeg("tabs", st.subj); setSeg("dir", st.dir); setSeg("show", st.show); setSeg("order", st.order);
-  $("dir").children[0].textContent = SUBJ[st.subj].a; $("dir").children[1].textContent = SUBJ[st.subj].b;
-  $("q").value = st.q;
-  const hc = $("show").children[1]; hc.textContent = "★ Moeilijk (" + hardCount() + ")";
+function fcOpen(){
+  sess=null;
+  var h=fcNav("fc");
+  h+='<h1>Flashcards</h1><p class="sub">Woordenschat Engels (File 1 t/m 4). Tik op de kaart om te draaien, markeer moeilijke woorden met de ster.</p>';
+  h+='<div class="card"><div class="seg" id="fcDir"><button data-v="fr"></button><button data-v="nl"></button></div>'
+    +'<details style="margin-top:14px"><summary>Filters en instellingen</summary>'
+    +'<div class="fch">Hoofdstukken</div><div class="fclinks"><button id="fcSecAll">alles</button><button id="fcSecNone">niets</button></div><div id="fcSecs"></div>'
+    +'<div id="fcCatWrap"><div class="fch">Soort woorden</div><div class="fclinks"><button id="fcCatAll">alles</button><button id="fcCatNone">niets</button></div><div id="fcCats"></div></div>'
+    +'<div class="fch">Welke kaarten</div><div class="seg" id="fcShow"><button data-v="all">Alle</button><button data-v="hard">★ Moeilijk</button><button data-v="easy">Rest</button></div>'
+    +'<div class="fch">Volgorde</div><div class="seg" id="fcOrder"><button data-v="fixed">Vast</button><button data-v="shuffle">Door elkaar</button></div>'
+    +'<button style="width:100%;margin-top:8px" id="fcReshuffle">Opnieuw husselen</button>'
+    +'<div class="fch">Zoeken</div><input class="fcin" id="fcQ" type="search" placeholder="Zoek een woord…">'
+    +'<button style="width:100%;margin-top:10px" id="fcReset">Alle filters wissen</button>'
+    +'<details class="fcsync" style="margin-top:16px"><summary>Moeilijke lijst overzetten naar een ander toestel</summary>'
+    +'<p class="hint">1) Tik op <b>Code maken</b> en kopieer de code (bv. naar jezelf via WhatsApp).<br>2) Plak de code op het andere toestel en tik op <b>Importeren</b>. De kaarten worden toegevoegd aan de lijst die daar al staat.</p>'
+    +'<textarea id="fcCode" rows="3" placeholder="Code komt hier of plak hier een code"></textarea>'
+    +'<div class="row"><button id="fcMk">Code maken</button><button id="fcImp">Importeren</button></div><div class="hint" id="fcSyncMsg"></div></details>'
+    +'</details></div>';
+  h+='<div class="meta"><span id="fcCount"></span><span id="fcSel"></span></div><div class="bar" style="margin:6px 0 14px"><i id="fcBar" style="width:0"></i></div>';
+  h+='<div class="fc-scene" id="fcScene"><div class="fc-card" id="fcCard">'
+    +'<div class="fc-face fc-front"><div class="fc-tag" id="fcTagF"></div><button class="fc-star off" id="fcStar" title="Moeilijk">★</button><div class="fc-big" id="fcFront"></div><div class="fc-hint">tik om te draaien · veeg voor de volgende</div></div>'
+    +'<div class="fc-face fc-back"><div class="fc-tag" id="fcTagB"></div><div class="fc-trans" id="fcBack"></div></div>'
+    +'</div></div>';
+  h+='<div class="fc-ctrl"><button id="fcPrev">←</button><button id="fcFlip" class="primary">Draai om</button><button id="fcNext">→</button></div>';
+  h+='<button class="fc-hard" id="fcHard">☆ Markeer als moeilijk</button>';
+  h+='<footer>Pijltjes links/rechts = vorige/volgende · spatie = draaien · H = moeilijk</footer>';
+  app.innerHTML=h;
+  fcBind();
+  fcRebuild();
+  window.scrollTo(0,0);
 }
-function opt(label, n, checked, cb) {
-  const l = document.createElement("label"); l.className = "opt";
-  const i = document.createElement("input"); i.type = "checkbox"; i.checked = checked;
-  i.onchange = () => cb(i.checked);
-  const t = document.createElement("span"); t.textContent = label;
-  const c = document.createElement("span"); c.className = "n"; c.textContent = n;
-  l.append(i, t, c); return l;
-}
-function toggle(arr, v, on) { const p = arr.indexOf(v); if (on && p < 0) arr.push(v); if (!on && p >= 0) arr.splice(p, 1); }
-function setSeg(id, v) { [...$(id).children].forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
-function seg(id, field, after) { [...$(id).children].forEach(b => b.onclick = () => { st[field] = b.dataset.v; after ? after() : rebuild(); }); }
 
-function show() {
-  // kaart direct (zonder animatie) terugdraaien, zodat het volgende antwoord nooit even zichtbaar is
-  card.style.transition = "none";
-  card.classList.remove("flip");
-  void card.offsetWidth;
-  card.style.transition = "";
-
-  $("sel").textContent = deck.length + " kaarten geselecteerd";
-  const hb = $("hard"), s1 = $("star1");
-  if (!deck.length) {
-    $("front").textContent = "Geen kaarten gevonden. Pas de keuzes aan de zijkant aan.";
-    $("front").className = "big sm"; $("back").textContent = ""; $("ex").textContent = "";
-    $("tagF").textContent = ""; $("tagB").textContent = "";
-    $("count").textContent = "0 / 0"; $("barfill").style.width = "0";
-    hb.disabled = true; hb.textContent = "☆ Markeer als moeilijk"; hb.classList.remove("on"); s1.style.display = "none";
-    $("note").textContent = ""; return;
+function fcBind(){
+  function seg(id,field,after){
+    Array.prototype.forEach.call(fcEl(id).children,function(b){
+      b.onclick=function(){fcSt[field]=b.getAttribute("data-v");if(after)after();else fcRebuild();};
+    });
   }
-  s1.style.display = "";
-  const c = deck[i];
-  const front = st.dir === "fr" ? c.fr : c.nl, back = st.dir === "fr" ? c.nl : c.fr;
-  $("front").textContent = front;
-  $("front").className = "big" + (front.length > 80 ? " xs" : front.length > 34 ? " sm" : "");
-  $("back").className = "trans" + (back.length > 80 ? " xs" : "");
-  $("back").textContent = back;
-  $("ex").textContent = c.ex;
-  const tag = c.cat === "Woord" ? c.sec : c.sec + " · " + (CATNAME[c.cat] || c.cat);
-  $("tagF").textContent = tag; $("tagB").textContent = tag;
-  $("count").textContent = (i + 1) + " / " + deck.length;
-  $("barfill").style.width = ((i + 1) / deck.length * 100) + "%";
-  hb.disabled = false;
-  paintHard();
+  seg("fcDir","dir",function(){fcSaveSt();fcPaintSeg();fcShow();});
+  seg("fcShow","show");
+  seg("fcOrder","order");
+  fcEl("fcReshuffle").onclick=function(){fcSt.order="shuffle";fcRebuild();};
+  fcEl("fcSecAll").onclick=function(){FC_SUBJ[fcSt.subj].secs.forEach(function(s){if(fcSt.secs.indexOf(s)<0)fcSt.secs.push(s);});fcRebuild();};
+  fcEl("fcSecNone").onclick=function(){fcSt.secs=fcSt.secs.filter(function(s){return FC_SUBJ[fcSt.subj].secs.indexOf(s)<0;});fcRebuild();};
+  fcEl("fcCatAll").onclick=function(){fcSt.cats=FC_CATLIST.slice();fcRebuild();};
+  fcEl("fcCatNone").onclick=function(){fcSt.cats=[];fcRebuild();};
+  fcEl("fcQ").value=fcSt.q;
+  fcEl("fcQ").oninput=function(e){fcSt.q=e.target.value;fcRebuild();};
+  fcEl("fcReset").onclick=function(){var s=fcSt.subj;fcSt=Object.assign(fcDef(),{subj:s});fcEl("fcQ").value="";fcRebuild();};
+  var card=fcEl("fcCard");
+  card.onclick=fcFlip;
+  fcEl("fcFlip").onclick=fcFlip;
+  fcEl("fcNext").onclick=function(){fcGo(1);};
+  fcEl("fcPrev").onclick=function(){fcGo(-1);};
+  fcEl("fcHard").onclick=fcToggleHard;
+  fcEl("fcStar").onclick=function(e){e.stopPropagation();fcToggleHard();};
+  var sc=fcEl("fcScene"),x0=0,y0=0,t0=0;
+  sc.addEventListener("touchstart",function(e){var t=e.changedTouches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();},{passive:true});
+  sc.addEventListener("touchend",function(e){
+    var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<800){fcGo(dx<0?1:-1);}
+  },{passive:true});
+  fcEl("fcMk").onclick=function(){
+    var code=btoa(unescape(encodeURIComponent(JSON.stringify(Array.from(fcHard)))));
+    fcEl("fcCode").value=code;fcEl("fcCode").select();
+    try{navigator.clipboard.writeText(code).then(function(){fcEl("fcSyncMsg").textContent=fcHard.size+" kaarten, code gekopieerd.";},function(){});}catch(e){}
+    fcEl("fcSyncMsg").textContent=fcHard.size+" kaarten in de code. Kopieer de code uit het vak.";
+  };
+  fcEl("fcImp").onclick=function(){
+    try{
+      var arr=JSON.parse(decodeURIComponent(escape(atob(fcEl("fcCode").value.trim()))));
+      if(!Array.isArray(arr))throw new Error();
+      var valid={};FC_CARDS.forEach(function(c){valid[fcKey(c)]=1;});
+      var added=0;
+      arr.forEach(function(k){if(typeof k==="string"&&valid[k]&&!fcHard.has(k)){fcHard.add(k);added++;}});
+      fcSaveHard();fcRebuild(true);
+      fcEl("fcSyncMsg").textContent=added+" nieuwe kaarten toegevoegd.";
+    }catch(e){fcEl("fcSyncMsg").textContent="Deze code werkt niet. Kopieer hem opnieuw volledig.";}
+  };
 }
-function paintHard() {
-  if (!deck.length) return;
-  const on = hard.has(key(deck[i]));
-  $("hard").textContent = on ? "★ Moeilijk (tik om te verwijderen)" : "☆ Markeer als moeilijk";
-  $("hard").classList.toggle("on", on);
-  $("star1").classList.toggle("off", !on);
-}
-function toggleHard() {
-  if (!deck.length) return;
-  const k = key(deck[i]);
-  if (hard.has(k)) hard.delete(k); else hard.add(k);
-  saveHard(); paintHard();
-  $("show").children[1].textContent = "★ Moeilijk (" + hardCount() + ")";
-}
-function flip() { if (deck.length) card.classList.toggle("flip"); }
-function go(d) { if (!deck.length) return; i = (i + d + deck.length) % deck.length; show(); }
 
-card.onclick = flip;
-$("flip").onclick = flip;
-$("next").onclick = () => go(1);
-$("prev").onclick = () => go(-1);
-$("hard").onclick = toggleHard;
-$("star1").onclick = e => { e.stopPropagation(); toggleHard(); };
-seg("dir", "dir", () => { setSeg("dir", st.dir); saveSt(); show(); });
-seg("show", "show"); seg("order", "order");
-seg("tabs", "subj", () => { st.dir = "fr"; document.body.classList.remove("open"); rebuild(); });
-$("reshuffle").onclick = () => { st.order = "shuffle"; rebuild(); };
-$("secAll").onclick = () => { SUBJ[st.subj].secs.forEach(s => { if (!st.secs.includes(s)) st.secs.push(s); }); rebuild(); };
-$("secNone").onclick = () => { st.secs = st.secs.filter(s => !SUBJ[st.subj].secs.includes(s)); rebuild(); };
-$("catAll").onclick = () => { st.cats = [...CATLIST]; rebuild(); };
-$("catNone").onclick = () => { st.cats = []; rebuild(); };
-$("q").oninput = e => { st.q = e.target.value; rebuild(); };
-$("reset").onclick = () => { st = Object.assign(DEF(), { subj: st.subj }); rebuild(); };
-$("menubtn").onclick = () => document.body.classList.add("open");
-$("overlay").onclick = () => document.body.classList.remove("open");
-$("done").onclick = () => document.body.classList.remove("open");
-/* veeg naar links = volgende, naar rechts = vorige */
-(function () {
-  const sc = document.querySelector(".scene"); let x0 = 0, y0 = 0, t0 = 0;
-  sc.addEventListener("touchstart", e => { const t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); }, { passive:true });
-  sc.addEventListener("touchend", e => {
-    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 800) { go(dx < 0 ? 1 : -1); }
-  }, { passive:true });
-})();
-document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-  if (e.key === "ArrowRight") go(1);
-  else if (e.key === "ArrowLeft") go(-1);
-  else if (e.key === " " || e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); flip(); }
-  else if (e.key === "h" || e.key === "H") toggleHard();
+function fcRebuild(keep){
+  var cur=keep&&fcDeck[fcI];
+  fcDeck=FC_CARDS.filter(fcMatches);
+  if(fcSt.order==="shuffle")fcDeck=shuffle(fcDeck);
+  fcI=0;
+  if(cur){var f=fcDeck.indexOf(cur);if(f>=0)fcI=f;}
+  fcSaveSt();
+  fcRenderLists();
+  fcShow();
+}
+function fcOptRow(label,n,checked,cb){
+  var l=document.createElement("label");l.className="fcopt";
+  var i=document.createElement("input");i.type="checkbox";i.checked=checked;
+  i.onchange=function(){cb(i.checked);};
+  var t=document.createElement("span");t.textContent=label;
+  var c=document.createElement("span");c.className="n";c.textContent=n;
+  l.appendChild(i);l.appendChild(t);l.appendChild(c);return l;
+}
+function fcPaintSeg(){
+  function set(id,v){Array.prototype.forEach.call(fcEl(id).children,function(b){b.classList.toggle("on",b.getAttribute("data-v")===v);});}
+  set("fcDir",fcSt.dir);set("fcShow",fcSt.show);set("fcOrder",fcSt.order);
+  fcEl("fcDir").children[0].textContent=FC_SUBJ[fcSt.subj].a;
+  fcEl("fcDir").children[1].textContent=FC_SUBJ[fcSt.subj].b;
+  fcEl("fcShow").children[1].textContent="★ Moeilijk ("+fcHardCount()+")";
+}
+function fcRenderLists(){
+  var secs=fcEl("fcSecs");secs.innerHTML="";
+  FC_SUBJ[fcSt.subj].secs.forEach(function(s){
+    var total=FC_CARDS.filter(function(c){return c.sec===s;}).length;
+    secs.appendChild(fcOptRow(s,total,fcSt.secs.indexOf(s)>=0,function(on){fcToggleArr(fcSt.secs,s,on);fcRebuild();}));
+  });
+  var cats=fcEl("fcCats");cats.innerHTML="";
+  var subjCats=FC_CATLIST.filter(function(k){return FC_CARDS.some(function(c){return c.subj===fcSt.subj&&c.cat===k;});});
+  var showCats=subjCats.length>1;
+  fcEl("fcCatWrap").style.display=showCats?"":"none";
+  if(showCats)subjCats.forEach(function(k){
+    var total=FC_CARDS.filter(function(c){return c.subj===fcSt.subj&&c.cat===k&&fcSt.secs.indexOf(c.sec)>=0;}).length;
+    cats.appendChild(fcOptRow(FC_CATNAME[k],total,fcSt.cats.indexOf(k)>=0,function(on){fcToggleArr(fcSt.cats,k,on);fcRebuild();}));
+  });
+  fcPaintSeg();
+}
+function fcShow(){
+  var card=fcEl("fcCard");if(!card)return;
+  card.style.transition="none";card.classList.remove("flip");void card.offsetWidth;card.style.transition="";
+  fcEl("fcSel").textContent=fcDeck.length+" kaarten geselecteerd";
+  var hb=fcEl("fcHard"),s1=fcEl("fcStar");
+  if(!fcDeck.length){
+    fcEl("fcFront").textContent="Geen kaarten gevonden. Pas de filters aan.";
+    fcEl("fcFront").className="fc-big sm";fcEl("fcBack").textContent="";
+    fcEl("fcTagF").textContent="";fcEl("fcTagB").textContent="";
+    fcEl("fcCount").textContent="0 / 0";fcEl("fcBar").style.width="0";
+    hb.disabled=true;hb.textContent="☆ Markeer als moeilijk";hb.classList.remove("on");s1.style.display="none";
+    return;
+  }
+  s1.style.display="";
+  var c=fcDeck[fcI];
+  var front=fcSt.dir==="fr"?c.fr:c.nl,back=fcSt.dir==="fr"?c.nl:c.fr;
+  fcEl("fcFront").textContent=front;
+  fcEl("fcFront").className="fc-big"+(front.length>80?" xs":front.length>34?" sm":"");
+  fcEl("fcBack").className="fc-trans"+(back.length>80?" xs":"");
+  fcEl("fcBack").textContent=back;
+  var tag=c.cat==="Woord"?c.sec:c.sec+" · "+(FC_CATNAME[c.cat]||c.cat);
+  fcEl("fcTagF").textContent=tag;fcEl("fcTagB").textContent=tag;
+  fcEl("fcCount").textContent=(fcI+1)+" / "+fcDeck.length;
+  fcEl("fcBar").style.width=((fcI+1)/fcDeck.length*100)+"%";
+  hb.disabled=false;
+  fcPaintHard();
+}
+function fcPaintHard(){
+  if(!fcDeck.length)return;
+  var on=fcHard.has(fcKey(fcDeck[fcI]));
+  fcEl("fcHard").textContent=on?"★ Moeilijk (tik om te verwijderen)":"☆ Markeer als moeilijk";
+  fcEl("fcHard").classList.toggle("on",on);
+  fcEl("fcStar").classList.toggle("off",!on);
+}
+function fcToggleHard(){
+  if(!fcDeck.length)return;
+  var k=fcKey(fcDeck[fcI]);
+  if(fcHard.has(k))fcHard.delete(k);else fcHard.add(k);
+  fcSaveHard();fcPaintHard();
+  fcEl("fcShow").children[1].textContent="★ Moeilijk ("+fcHardCount()+")";
+}
+function fcFlip(){if(fcDeck.length)fcEl("fcCard").classList.toggle("flip");}
+function fcGo(d){if(!fcDeck.length)return;fcI=(fcI+d+fcDeck.length)%fcDeck.length;fcShow();}
+document.addEventListener("keydown",function(e){
+  if(!fcEl("fcCard"))return;
+  var tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;
+  if(e.key==="ArrowRight")fcGo(1);
+  else if(e.key==="ArrowLeft")fcGo(-1);
+  else if(e.key===" "||e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();fcFlip();}
+  else if(e.key==="h"||e.key==="H")fcToggleHard();
 });
 
-/* lijst overzetten */
-const enc = a => btoa(unescape(encodeURIComponent(JSON.stringify(a))));
-const dec = t => JSON.parse(decodeURIComponent(escape(atob(t.trim()))));
-$("mk").onclick = () => {
-  const code = enc([...hard]);
-  $("code").value = code; $("code").select();
-  try { navigator.clipboard.writeText(code).then(() => { $("syncmsg").textContent = hard.size + " kaarten, code gekopieerd."; }, () => {}); } catch (e) {}
-  $("syncmsg").textContent = hard.size + " kaarten in de code. Kopieer de code uit het vak.";
-};
-$("imp").onclick = () => {
-  try {
-    const arr = dec($("code").value);
-    if (!Array.isArray(arr)) throw new Error();
-    const valid = new Set(CARDS.map(key));
-    let added = 0;
-    arr.forEach(k => { if (typeof k === "string" && valid.has(k) && !hard.has(k)) { hard.add(k); added++; } });
-    saveHard(); rebuild(true);
-    $("syncmsg").textContent = added + " nieuwe kaarten toegevoegd.";
-  } catch (e) { $("syncmsg").textContent = "Deze code werkt niet. Kopieer hem opnieuw volledig."; }
-};
+/* ================= KEYBOARD ================= */
+document.addEventListener("keydown",function(e){
+  if(!sess||!document.getElementById("go"))return;
+  if(e.key==="Enter"){e.preventDefault();var b=document.getElementById("go");if(!b.disabled)onGo();return;}
+  var it=sess.items[sess.i];
+  if(it&&it.q.t==="mc"&&!sess.checked){
+    var k={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];
+    if(k!==undefined&&k<it.order.length)selectOpt(k);
+  }
+});
 
-rebuild();
+load();
+renderHome();
 </script>
 </body>
 </html>
